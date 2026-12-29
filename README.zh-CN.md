@@ -6,6 +6,16 @@
 
 [English](README.md) · 简体中文
 
+## 下载安装
+
+[从 GitHub 下载签名 APK](https://github.com/chengboonrong/dashcove/releases/latest)。支持 Android 8.0 及以上。推荐 Cockpit（极简座舱），使用银色无品牌轿车。Lite（极简车载桌面）提供更简洁的布局。停车后安装，先保留原车默认桌面。
+
+| Cockpit · 极简座舱 | Lite · 极简车载桌面 |
+| --- | --- |
+| ![Cockpit](docs/previews/Cockpit-1280x720-day.png) | ![Lite](docs/previews/Lite-1280x720-day.png) |
+
+## 自定义主题
+
 | 主题 | 日间 | 夜间 |
 | --- | --- | --- |
 | Harbor | ![Harbor day](docs/previews/harbor-day.png) | ![Harbor night](docs/previews/harbor-night.png) |

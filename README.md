@@ -6,6 +6,16 @@ An offline Android launcher for car head units. Design your dashboard in a brows
 
 English · [简体中文及上车检查清单](README.zh-CN.md)
 
+## Install on a head unit
+
+[Download the signed APKs from GitHub Releases](https://github.com/chengboonrong/dashcove/releases/latest). Choose **Cockpit** for the silver car or **Lite** for larger controls. Both use Simplified Chinese and require Android 8.0 or later. Install while parked and keep the factory Home selected during testing.
+
+| Cockpit · 极简座舱 | Lite · 极简车载桌面 |
+| --- | --- |
+| ![Cockpit](docs/previews/Cockpit-1280x720-day.png) | ![Lite](docs/previews/Lite-1280x720-day.png) |
+
+## Customize the dashboard
+
 | Theme | Day | Night |
 | --- | --- | --- |
 | Harbor | ![Harbor day](docs/previews/harbor-day.png) | ![Harbor night](docs/previews/harbor-night.png) |

@@ -1,4 +1,10 @@
-# Before making a public fork
+# DashCove releases
+
+The public Cockpit APK uses the Harbor colors with the Silver profile. Build it with `python3 tools/cockpit.py build profiles/silver.json`. Use `./gradlew testReleaseUnitTest lintRelease assembleRelease` for Lite. The stock Cockpit layout and Studio presets keep the landscape.
+
+Local builds use a debug certificate. The maintainer signs both distributed APKs separately with the same private release key and verifies the sole signer with `apksigner verify --verbose --print-certs`. The certificate SHA-256 fingerprint for v0.1.0 is `527fad1de356e37d17ab0699ca6963c81939c3752504aeeb15289f6965cc7e86`. Check published APKs against SHA256SUMS.txt. Locally signed builds cannot update the GitHub APKs in place.
+
+## Before making a public fork
 
 - Start from the source-only starter. Preserve LICENSE, NOTICE.md, upstream credit and dependency notices. Review your changes and the rights to each image, font and brand before distribution. The included landscape has no vehicle badge. Avoid suggesting endorsement.
 - Pick your own unique application ID before public distribution. Keep the Java namespace separate from the application ID. Increment the version code and replace the local test signing configuration with your own release signing process. Do not publish a debug-signed APK or commit secrets.

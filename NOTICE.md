@@ -8,3 +8,5 @@ The TS7 builds derive from [CleanDash by DYu](https://github.com/donnyyu/CleanDa
   copied from [cleanyourtv](https://github.com/Gathin23/cleanyourtv).
 - **Topway TS10/TS18 package and screen names** in `Tiles.java` come from cbkii's notes in
   [openlauncher-TW](https://github.com/cbkii/openlauncher-TW) (`ts18-nativeness-devkit/docs`), MIT.
+
+The Silver profile includes an AI-generated illustration of a fictional, unbranded sedan in `profiles/silver.webp`. The dashboard previews were captured on an Android emulator.
