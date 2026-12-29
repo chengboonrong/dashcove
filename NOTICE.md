@@ -10,3 +10,5 @@ The TS7 builds derive from [CleanDash by DYu](https://github.com/donnyyu/CleanDa
   [openlauncher-TW](https://github.com/cbkii/openlauncher-TW) (`ts18-nativeness-devkit/docs`), MIT.
 
 The Silver profile includes an AI-generated illustration of a fictional, unbranded sedan in `profiles/silver.webp`. The dashboard previews were captured on an Android emulator.
+
+The website uses Manrope under the [SIL Open Font License](docs/media/manrope-LICENSE.txt). The coastal backdrop was generated for DashCove. The 24-second film was created with [Cinetic Studio](https://github.com/Leonxlnx/cinetic) using Android 10 emulator captures of the signed v0.1.0 builds, illustrative tap cues and an original instrumental generated with OpenAI Sound.

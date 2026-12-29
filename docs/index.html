@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08121e">
+<title>DashCove — An offline launcher for Android head units</title>
+<meta name="description" content="Download DashCove Cockpit or Lite. An open-source launcher for Android car head units with large shortcuts, day and night themes and an offline editor.">
+<meta property="og:image" content="https://chengboonrong.github.io/dashcove/media/cover.jpg">
+<link rel="icon" href="media/mark.svg">
+<link rel="preload" href="media/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body id="top">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
+</svg>
+<header class="wrap">
+<a class="logo" href="#top"><img src="media/mark.svg" width="36" alt="">DashCove</a>
+<nav><a href="#downloads">Downloads</a><a href="#install">Installation</a><a href="https://github.com/chengboonrong/dashcove/blob/main/docs/CUSTOMIZE.md">Customize</a></nav>
+<a class="git" href="https://github.com/chengboonrong/dashcove">GitHub <svg><use href="#arrow"/></svg></a>
+</header>
+<main>
+<section class="hero">
+<div class="wrap row">
+<div class="copy">
+<div class="eyebrow"><b></b> Android head unit launcher</div>
+<h1>Your car,<br><em>your Home.</em></h1>
+<p>CarPlay, radio and your apps, one tap away. Runs offline on Android 8.0+.</p>
+<div class="actions"><a class="cta" href="#downloads"><svg><use href="#down"/></svg>Get DashCove</a>
+<a id="watch" href="media/dashcove.mp4"><i>▶</i>Watch intro <small>0:24</small></a></div>
+</div>
+<div class="demo">
+<div class="unit"><img id="screen" width="1280" height="720" src="previews/Cockpit-1280x720-night.png" fetchpriority="high" alt="Cockpit in night mode with the silver sedan and radio shortcuts"></div>
+<div class="controls" aria-label="Preview mode" role="group" hidden>
+<button data-mode="day" aria-pressed="false"><svg><use href="#sun"/></svg>Day</button>
+<button data-mode="night" aria-pressed="true"><svg><use href="#moon"/></svg>Night</button>
+</div>
+</div>
+</div>
+</section>
+<section class="wrap downloads" id="downloads">
+<div class="eyebrow"><b></b> Download · v0.1.0</div>
+<h2>Choose your layout.</h2>
+<p>Both APKs are free, open source and use Simplified Chinese. Type the short link into your parked car’s browser to download without signing in.</p>
+<div class="grid">
+<article><img src="previews/Cockpit-1280x720-day.png" width="1280" height="720" loading="lazy" alt="Cockpit dashboard in daylight">
+<div><h3>Cockpit <small>106 KiB</small></h3><p>Silver sedan, illustrated streets and a full-width dock. Look for 极简座舱 after installation.</p>
+<a class="short" href="https://is.gd/dashcove">is.gd/dashcove <svg><use href="#arrow"/></svg></a>
+<a class="cta" href="https://github.com/chengboonrong/dashcove/releases/download/v0.1.0/DashCove-Cockpit-0.1.0.apk"><svg><use href="#down"/></svg>Download Cockpit APK</a></div></article>
+<article><img src="previews/Lite-1280x720-day.png" width="1280" height="720" loading="lazy" alt="Lite dashboard with a large clock">
+<div><h3>Lite <small>50 KiB</small></h3><p>A larger clock, simple tiles and fewer graphics. Look for 极简车载桌面 after installation.</p>
+<a class="short" href="https://is.gd/dashlite">is.gd/dashlite <svg><use href="#arrow"/></svg></a>
+<a class="cta" href="https://github.com/chengboonrong/dashcove/releases/download/v0.1.0/DashCove-Lite-0.1.0.apk"><svg><use href="#down"/></svg>Download Lite APK</a></div></article>
+</div>
+<a href="https://github.com/chengboonrong/dashcove/releases/tag/v0.1.0">Release notes and SHA-256 checksums ↗</a>
+</section>
+<section class="wrap guide" id="install">
+<div><div class="eyebrow"><b></b> Installation</div><h2>Start while parked.</h2><p>Keep your factory launcher installed. Vehicle controls and automatic headlight switching vary by firmware.</p></div>
+<ol>
+<li><strong>Open one APK.</strong> If prompted, allow installs from your browser or file manager. Turn that permission off again afterward.</li>
+<li><strong>Set up your shortcuts.</strong> Open DashCove from the factory app list. Hold a tile to choose an installed app. CarPlay and radio require compatible apps. The map is decorative.</li>
+<li><strong>Test before switching Home.</strong> Check audio, camera and steering wheel controls. Hold the clock and choose 设为默认桌面 to make DashCove your Home. Switch back in Android’s default app settings.</li>
+</ol>
+</section>
+</main>
+<footer class="wrap"><a class="logo" href="#top"><img src="media/mark.svg" width="30" alt="">DashCove</a><a href="https://github.com/chengboonrong/dashcove/blob/main/NOTICE.md">Credits &amp; licenses</a><a href="media/dashcove.mp4" download>Download intro · MP4</a></footer>
+<dialog aria-label="DashCove introduction"><button id="close" aria-label="Close video">×</button><video controls playsinline preload="none" poster="media/cover.jpg" src="media/dashcove.mp4" aria-label="DashCove introduction with instrumental music"><track kind="captions" srclang="en" label="English" src="media/intro.vtt"></video></dialog>
+<script src="site.js"></script>
+</body></html>

@@ -1,5 +1,9 @@
 # DashCove
 
+[Visit DashCove](https://chengboonrong.github.io/dashcove/) · [Watch the 24-second intro](https://chengboonrong.github.io/dashcove/media/dashcove.mp4)
+
+Cockpit · [is.gd/dashcove](https://is.gd/dashcove)　 Lite · [is.gd/dashlite](https://is.gd/dashlite)
+
 An offline Android launcher for car head units. Design your dashboard in a browser or with a coding agent, then build a small APK that runs without a network connection.
 
 [Download source ZIP](https://github.com/chengboonrong/dashcove/archive/refs/heads/main.zip) · [Customize](docs/CUSTOMIZE.md) · [Build](#build-the-stock-variants)

@@ -1,5 +1,9 @@
 # DashCove
 
+[项目主页](https://chengboonrong.github.io/dashcove/) · [观看介绍视频](https://chengboonrong.github.io/dashcove/media/dashcove.mp4)
+
+Cockpit · [is.gd/dashcove](https://is.gd/dashcove)　 Lite · [is.gd/dashlite](https://is.gd/dashlite)
+
 轻量、离线的 Android 车机桌面。用浏览器或编程助手设计自己的日间与夜间界面。
 
 [下载源码 ZIP](https://github.com/chengboonrong/dashcove/archive/refs/heads/main.zip) · [定制指南](docs/CUSTOMIZE.md)
