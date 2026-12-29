@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "cards": "right",
+  "clockWidth": 43,
+  "dockHeight": 74,
+  "cornerRadius": 12,
+  "artwork": null,
+  "labels": {
+    "app_name": "极简座舱",
+    "tile_carplay": "CarPlay",
+    "carplay_hint": "手机互联",
+    "tile_radio": "收音机",
+    "tile_eq": "音效",
+    "tile_settings": "设置",
+    "tile_apps": "应用",
+    "day": "日间",
+    "night": "夜间"
+  },
+  "night": {
+    "accent": "#FFC287",
+    "floor": "#211B22",
+    "card": "#392F39",
+    "radio": "#332932",
+    "dock": "#1F171E",
+    "route": "#FF905B"
+  },
+  "day": {
+    "accent": "#94421A",
+    "floor": "#F5EEE6",
+    "card": "#FFFBF4",
+    "radio": "#F2E3D5",
+    "dock": "#FFFAF6",
+    "route": "#BA5529"
+  }
+}

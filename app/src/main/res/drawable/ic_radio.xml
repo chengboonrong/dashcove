@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/tile_icon" android:height="@dimen/tile_icon"
+    android:viewportWidth="100" android:viewportHeight="100">
+    <path android:strokeColor="@color/white" android:strokeWidth="6"
+        android:strokeLineCap="round" android:pathData="M14,30 L69,8" />
+    <path
+        android:fillColor="@color/white"
+        android:fillType="evenOdd"
+        android:pathData="M13,27 H87 Q95,27 95,35 V87 Q95,95 87,95 H13 Q5,95 5,87 V35 Q5,27 13,27 Z
+            M14,36 H86 V52 H75 V45 a2.6,2.6 0,0 0,-5.2 0 V52 H14 Z
+            M17,73 a12.5,12.5 0,1 0,25 0 a12.5,12.5 0,1 0,-25 0
+            M53,67 a3.3,3.3 0,1 0,6.6 0 a3.3,3.3 0,1 0,-6.6 0
+            M65,67 a3.3,3.3 0,1 0,6.6 0 a3.3,3.3 0,1 0,-6.6 0
+            M77,67 a3.3,3.3 0,1 0,6.6 0 a3.3,3.3 0,1 0,-6.6 0
+            M53,79 a3.3,3.3 0,1 0,6.6 0 a3.3,3.3 0,1 0,-6.6 0
+            M65,79 a3.3,3.3 0,1 0,6.6 0 a3.3,3.3 0,1 0,-6.6 0
+            M77,79 a3.3,3.3 0,1 0,6.6 0 a3.3,3.3 0,1 0,-6.6 0" />
+</vector>

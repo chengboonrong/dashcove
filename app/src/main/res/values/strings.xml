@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">极简车载桌面</string>
+    <string name="tile_carplay">CarPlay</string>
+    <string name="carplay_hint">手机互联</string>
+    <string name="tile_radio">收音机</string>
+    <string name="tile_eq">音效</string>
+    <string name="tile_settings">设置</string>
+    <string name="tile_apps">应用</string>
+    <string name="day">日间</string>
+    <string name="night">夜间</string>
+    <string name="toggle_hint">切换到%1$s，长按暗屏</string>
+    <string name="blackout_hint">%1$s，轻触退出暗屏</string>
+    <string name="options">桌面设置</string>
+    <string name="follow_lights">自动（跟随车灯或系统）</string>
+    <string name="menu_home">设为默认桌面</string>
+    <string name="home_unavailable">此车机无法切换默认桌面</string>
+    <string name="menu_reset">重置应用关联</string>
+    <string name="choose_app">为“%1$s”选择应用</string>
+    <string name="automatic">自动匹配</string>
+    <string name="cannot_open">无法打开“%1$s”</string>
+    <string name="loading">正在加载应用…</string>
+    <string name="no_apps">没有可用的应用</string>
+    <string name="cancel">取消</string>
+    <string name="close">关闭</string>
+    <string name="options_help">长按快捷键更换应用 · 长按日间或夜间键暗屏</string>
+    <string name="manual_hint">已切换为手动模式，长按时钟可恢复自动</string>
+    <string name="bound_app">已绑定“%1$s”</string>
+    <string name="auto_restored">已恢复自动匹配</string>
+    <string name="pick_launch">选择并打开应用 · %1$s</string>
+</resources>

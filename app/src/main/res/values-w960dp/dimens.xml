@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="clock">130sp</dimen>
+    <dimen name="clock_box">160dp</dimen>
+    <dimen name="date_box">47dp</dimen>
+    <dimen name="date">33sp</dimen>
+    <dimen name="title">50sp</dimen>
+    <dimen name="tile_icon">86dp</dimen>
+    <dimen name="icon_gap">28dp</dimen>
+    <dimen name="tile_inset">56dp</dimen>
+    <dimen name="frame">18dp</dimen>
+    <dimen name="half_gap">9dp</dimen>
+</resources>

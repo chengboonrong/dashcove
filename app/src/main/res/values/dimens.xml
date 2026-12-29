@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <fraction name="illustration_width">0%</fraction>
+    <dimen name="app_icon">52dp</dimen>
+    <dimen name="clock">74sp</dimen>
+    <dimen name="clock_box">92dp</dimen>
+    <dimen name="date_box">27dp</dimen>
+    <dimen name="date">18sp</dimen>
+    <dimen name="title">27sp</dimen>
+    <dimen name="tile_icon">46dp</dimen>
+    <dimen name="icon_gap">14dp</dimen>
+    <dimen name="tile_inset">30dp</dimen>
+    <dimen name="frame">10dp</dimen>
+    <dimen name="half_gap">5dp</dimen>
+</resources>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <attr name="ruleColor" format="color" />
+    <attr name="utilityColor" format="color" />
+    <attr name="carBackground" format="reference" />
+    <attr name="radioBackground" format="reference" />
+    <attr name="keyBackground" format="reference" />
+    <attr name="radioInk" format="color" />
+
+    <style name="Theme.CleanDash" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/black</item>
+        <item name="android:statusBarColor">@color/black</item>
+        <item name="android:navigationBarColor">@color/black</item>
+        <item name="android:colorAccent">@color/signal</item>
+        <item name="android:textColorPrimary">@color/night_text</item>
+        <item name="android:textColorSecondary">@color/muted</item>
+        <item name="ruleColor">@color/night_rule</item>
+        <item name="utilityColor">@color/night_key</item>
+        <item name="carBackground">@drawable/car_night</item>
+        <item name="radioBackground">@drawable/tile_night</item>
+        <item name="keyBackground">@drawable/key_night</item>
+        <item name="radioInk">@color/white</item>
+    </style>
+
+    <style name="Theme.CleanDash.Day" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:statusBarColor">@color/paper</item>
+        <item name="android:navigationBarColor">@color/paper</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+        <item name="android:colorAccent">@color/ink</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/paper_muted</item>
+        <item name="ruleColor">@color/paper_rule</item>
+        <item name="utilityColor">@color/ink</item>
+        <item name="carBackground">@drawable/car_day</item>
+        <item name="radioBackground">@drawable/radio_day</item>
+        <item name="keyBackground">@drawable/key_day</item>
+        <item name="radioInk">@color/ink</item>
+    </style>
+
+    <style name="Utility">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">?attr/keyBackground</item>
+        <item name="android:textColor">?attr/utilityColor</item>
+        <item name="android:drawableTint">?attr/utilityColor</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:drawablePadding">2dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">12sp</item>
+        <item name="android:autoSizeMaxTextSize">19sp</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Tile">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:paddingStart">@dimen/tile_inset</item>
+        <item name="android:paddingEnd">@dimen/frame</item>
+        <item name="android:drawablePadding">@dimen/icon_gap</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textSize">@dimen/title</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMaxTextSize">@dimen/title</item>
+        <item name="android:autoSizeMinTextSize">16sp</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="VerticalRule">
+        <item name="android:layout_width">1px</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">?attr/ruleColor</item>
+    </style>
+
+    <style name="HorizontalRule">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1px</item>
+        <item name="android:background">?attr/ruleColor</item>
+    </style>
+
+    <style name="Gutter">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/half_gap</item>
+        <item name="android:background">?android:attr/windowBackground</item>
+    </style>
+
+    <style name="BlackoutClock">
+        <item name="android:gravity">center</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textColor">@color/ink_pressed</item>
+        <item name="android:textSize">@dimen/title</item>
+        <item name="android:focusable">true</item>
+    </style>
+</resources>

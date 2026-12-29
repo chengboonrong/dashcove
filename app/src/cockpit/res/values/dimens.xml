@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <fraction name="illustration_width">64%</fraction>
+    <dimen name="title">24sp</dimen>
+    <dimen name="clock">53sp</dimen>
+    <dimen name="date">15sp</dimen>
+    <dimen name="tile_inset">16dp</dimen>
+    <dimen name="panel_radius">10dp</dimen>
+</resources>

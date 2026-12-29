@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>DashCove Studio · TS7</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182932;background:#f4f6f6;font:15px/1.45 system-ui,sans-serif}
+header,main,footer{width:min(1520px,94%);margin:auto}header,.line,nav,.switch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:24px 0;justify-content:space-between}h1{font-size:23px;letter-spacing:-.8px;margin:0}h2{font-size:16px;margin:0}
+small,p{color:#506674}p{font-size:13px;margin:8px 0 14px}button,input,select,.file{font:inherit;color:inherit}
+button,select,.file{cursor:pointer;padding:9px 14px;background:white;border:1px solid #cad5da;border-radius:9px;font-size:14px;font-weight:550}
+button:hover,.file:hover{border-color:#0c7769}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true],#save{color:white;background:#116859;border-color:#116859}
+input[type=range]{width:100%;accent-color:#116859}input[type=text]{padding:7px 8px;border:1px solid #bbcbd1;border-radius:7px;width:100%;min-width:0}
+input[type=color]{padding:0;border:0;background:transparent;width:34px;height:30px;cursor:pointer}
+main{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:24px;align-items:start}
+aside,details,.stage{border:1px solid #dce4e6;border-radius:16px;background:white}
+aside{overflow:hidden}section{padding:19px;border-bottom:1px solid #dce4e6}section:last-child{border:none}
+.line{justify-content:space-between;margin:10px 0 5px}label,output{font-size:13px}output{font-variant-numeric:tabular-nums;color:#116859}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}.fields label{display:grid;gap:4px;min-width:0}
+#colors label{display:flex;gap:8px;align-items:center}details{margin-top:15px;padding:14px 18px}summary{font-weight:600;cursor:pointer}
+.stage{padding:18px}.work{position:sticky;top:12px;min-width:0}.frame{background:#0d151c;padding:9px;border-radius:16px;margin:15px 0}
+#viewport{overflow:hidden;border-radius:8px;position:relative;aspect-ratio:1280/720}
+#dash{transform-origin:0 0;position:absolute;display:grid;grid-template-rows:1fr var(--bar);font-family:Arial,sans-serif;color:var(--cabinTitle);background:var(--cabinFloor);user-select:none}
+#top{display:flex;min-height:0}.map{width:var(--split);position:relative}.cards{flex:1;display:grid;grid-template-rows:58fr 42fr}
+#dash svg{width:100%;height:100%;display:block}.clock,.date{position:absolute;display:grid;place-items:center;width:100%}
+.clock{top:6%;height:19%;font:bold 114px/1 monospace}.date{top:25%;height:8%;font-size:31px;color:var(--cabinKey)}
+.tile{position:relative}.face{position:absolute;inset:6.09% 3.41% 2.92% 0;background:var(--panelFace);border:1px solid var(--panelEdge);border-radius:var(--radius);box-shadow:0 6px var(--panelShade)}
+.radio .face{inset:3.31% 3.41% 8.44% 0;background:var(--panelRadio)}
+#art,.wave,.scale,.symbol,.arrow,.caption{position:absolute}#art{inset:0 4% 0 36%}#art img{width:100%;height:100%;object-fit:contain}
+.wave{inset:24.92% 12.5% 32.61% 38.36%}.scale{inset:67.41% 7.67% 17.23% 4.55%}
+.symbol{inset:13.76% 87.22% 71.44% 3.7%}.arrow{inset:14.56% 8.38% 76.46% 87.93%}
+.caption{top:50%;left:5%;transform:translateY(-50%);font-weight:700;font-size:51px;line-height:1.22;white-space:nowrap}
+.caption span{display:block;font-size:.54em;color:var(--sub);font-weight:400}
+.dock{display:flex;background:var(--cabinDock);color:var(--cabinKey);border-top:1px solid var(--cabinRule)}
+.dock>div{flex:1;display:grid;justify-items:center;align-content:center;border-right:1px solid var(--cabinRule);font-size:19px}
+#dash .dock svg{width:30px;height:30px}#dash.compact .clock{font-size:92px}#dash.compact .date{font-size:25px}
+#dash.compact .caption{font-size:42px}.status{margin-top:8px;color:#116859;font-size:13px}.error{color:#a33026}
+textarea{display:block;width:100%;height:160px;border:1px solid #cad5da;padding:12px;border-radius:9px;resize:vertical;font:13px/1.5 monospace}
+footer{padding:22px 0;font-size:13px;color:#536772}.logo{background:#116859;border-radius:10px;padding:8px;width:38px;height:38px;color:#fff}
+@media(max-width:930px){main{grid-template-columns:1fr}.work{position:static}.stage{padding:10px}header{padding:16px 0}}
+</style>
+<header><div class="line" style="margin:0"><svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 19V5h20v14zM11 5v14m0-7h11"/></svg><h1>DashCove Studio</h1><small>TS7</small></div>
+<nav><button id="reset">Reset</button><button id="load">Open JSON</button><input hidden type="file" id="json" accept=".json"><button id="save">Save profile ↓</button></nav></header>
+<main>
+<div class="work"><div class="stage">
+<div class="line"><nav id="presets"></nav><div class="switch"><select id="size" aria-label="Screen"><option value="1280">1280 × 720</option><option value="1024">1024 × 600</option></select><button id="night">Night</button><button id="day">Day</button></div></div>
+<div class="frame"><div id="viewport"><div id="dash">
+<div id="top">
+<div class="map">@@city@@<div class="clock">20:48</div><div class="date">12月29日 星期二</div></div>
+<div class="cards">
+<div class="tile"><div class="face"></div><div class="symbol">@@ic_connect@@</div><div class="arrow">@@ic_forward@@</div>
+<div class="caption"><b id="primary"></b><span id="subtitle"></span></div><div id="art"><div id="vector" style="height:100%">@@hero@@</div><img id="photo" hidden alt=""></div></div>
+<div class="tile radio"><div class="face"></div><div class="symbol">@@ic_tuner@@</div><div class="arrow">@@ic_forward@@</div><div class="caption" id="radio"></div><div class="wave">@@wave@@</div><div class="scale">@@scale_marks@@</div></div>
+</div></div>
+<div class="dock"><div>@@ic_eq@@<span id="eq"></span></div><div>@@ic_settings@@<span id="settings"></span></div><div>@@ic_apps@@<span id="apps"></span></div><div><div id="sun">@@ic_sun@@</div><div id="moon">@@ic_moon@@</div><span id="toggle"></span></div></div>
+</div></div></div>
+<div class="line"><small>Layout sketch · Android adjusts text to fit. Controls here change the preview only.</small></div>
+<div role="status" id="status" class="status"></div>
+</div>
+<details><summary>Hand off to an AI agent</summary>
+<p>Save your profile as <b>private/my.json</b> in the project. Keep any chosen image beside it. The agent needs access to this project. Give your agent the folder and the following request.</p>
+<textarea readonly id="prompt">Read AGENTS.md. Check private/my.json and show me both themes at my screen size. Keep the existing shortcut actions and factory Home. Show me the profile and wait for my go-ahead before building. Keep installation separate.</textarea>
+<p>Profile to copy if downloads are unavailable</p><textarea readonly id="output"></textarea></details></div>
+<aside>
+<section><h2>Layout</h2><label class="line">Cards on <select id="cards"><option value="right">Right</option><option value="left">Left</option></select></label><div id="sliders"></div></section>
+<section><h2 id="palette"></h2><p>Adjust each theme independently.</p><div id="colors" class="fields"></div></section>
+<section><h2>Card artwork</h2><p id="artName"></p><button id="pick">Choose image</button> <button id="clear">Use landscape</button><input hidden type="file" id="image" accept=".webp,.png"><p>PNG or WebP · up to 180 KB and 1024 × 512. Use a transparent 2:1 image. Files stay local.</p></section>
+<section><h2>Home labels</h2><p>Changes appearance only. Menus and date stay in Simplified Chinese.</p><div class="fields" id="labels"></div></section>
+</aside></main>
+<footer>Offline preview · No account or Android SDK needed · Save before switching presets. The JSON stores the image filename only.</footer>
+<script>
+'use strict';
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), clone=o=>JSON.parse(JSON.stringify(o));
+const originPreset = Object.keys(data.presets).find(key=>JSON.stringify(data.presets[key])===JSON.stringify(data.profile)) || '';
+let profile=clone(data.profile), mode='night', image=data.image, preset=originPreset;
+const titles={clockWidth:'Clock width',dockHeight:'Dock height',cornerRadius:'Corner radius',app_name:'App name',tile_carplay:'Main tile',carplay_hint:'Subtitle',tile_radio:'Radio',tile_eq:'Sound',tile_settings:'Settings',tile_apps:'Apps',day:'Day',night:'Night'};
+const showError=msg=>{ $('status').textContent=msg; $('status').className='status error' };
+function field(parent,title,id,type,attrs){
+ const label=document.createElement('label'), input=document.createElement('input');
+ input.id=id;input.type=type;Object.assign(input,attrs);
+ label.append(title,input);$(parent).append(label);return input
+}
+for(const [k,[min,max]] of Object.entries(data.limits)){
+ const input=field('sliders',titles[k],k,'range',{min,max});
+ const out=document.createElement('output');out.id=k+'Out';input.before(out);
+ input.parentNode.className='line';input.oninput=()=>{profile[k]=+input.value;draw()}
+}
+for(const key of Object.keys(data.tokens)){
+ const input=field('colors',key[0].toUpperCase()+key.slice(1),'color-'+key,'color',{});
+ input.oninput=()=>{profile[mode][key]=input.value;draw()}
+}
+for(const [key,maxLength] of Object.entries(data.labels)){
+ const input=field('labels',titles[key],'label-'+key,'text',{maxLength});
+ input.oninput=()=>{profile.labels[key]=input.value;draw()}
+}
+function lum(s){return s.slice(1).match(/../g).reduce((v,a,i)=>{let n=parseInt(a,16)/255;return v+[.2126,.7152,.0722][i]*(n<=.04045?n/12.92:Math.pow((n+.055)/1.055,2.4))},0)}
+function validate(p){
+ function shape(a,b){if(!a||Object.keys(a).sort().join('/')!==Object.keys(b).sort().join('/'))throw Error('Missing or unexpected profile fields')}
+ shape(p,data.profile);shape(p.labels,data.labels);
+ if(p.version!==1||!['left','right'].includes(p.cards))throw Error('Check version and card placement');
+ for(const [k,[min,max]] of Object.entries(data.limits))if(!Number.isInteger(p[k])||p[k]<min||p[k]>max)throw Error('Check '+k);
+ for(const [k,label] of Object.entries(p.labels))if(typeof label!=='string'||!label.trim()||label.trim()!==label||label.length>data.labels[k]||!/^[\p{L}\p{N} ._·+&-]+$/u.test(label))throw Error('Check label · '+titles[k]);
+ if(p.artwork!==null&&(typeof p.artwork!=='string'||!/^[-a-zA-Z0-9_]+\.(png|webp)$/.test(p.artwork)))throw Error('Use a simple filename like car.webp');
+ for(const m of ['night','day']){
+  const c=p[m],t=data.themes[m];shape(c,data.tokens);
+  for(const v of Object.values(c))if(typeof v!=='string'||!/^#[0-9a-f]{6}$/i.test(v))throw Error('Use six-digit hex colors');
+  function contrast(a,key,limit){let x=lum(a),y=lum(c[key]);if((Math.max(x,y)+.05)/(Math.min(x,y)+.05)<limit)throw Error(m+' · increase contrast for '+key+' and '+a)}
+  for(const k of ['card','radio','floor'])contrast(t.cabinTitle,k,4.5);
+  for(const k of ['card','radio'])contrast(c.accent,k,3);
+  for(const k of ['card','dock','floor'])contrast(t.cabinKey,k,4.5);
+  contrast(m==='day'?'#45627C':'#B2C9DB','card',4.5)
+ }
+}
+function fit(){const w=+$('size').value;$('dash').style.transform='scale('+($('viewport').clientWidth/w)+')'}
+function draw(){
+ const p=profile,d=$('dash'),w=+$('size').value,h=w===1280?720:600,l=p.labels;
+ $('viewport').style.aspectRatio=w+'/'+h;d.style.width=w+'px';d.style.height=h+'px';d.classList.toggle('compact',w===1024);
+ $('top').style.flexDirection=p.cards==='left'?'row-reverse':'row';
+ const prop=(k,v)=>d.style.setProperty('--'+k,v);
+ for(const [k,v] of Object.entries(data.themes[mode]))if(v.startsWith('#'))prop(k,v);
+ for(const [k,v] of Object.entries(data.tokens))prop(v,p[mode][k]);
+ prop('split',p.clockWidth+'%');prop('bar',p.dockHeight+'px');prop('radius',p.cornerRadius+'px');prop('sub',mode==='day'?'#45627C':'#B2C9DB');
+ for(const k in data.limits)$(k+'Out').textContent=p[k]+(k==='clockWidth'?'%':' dp');
+ for(const [k,v] of Object.entries({primary:l.tile_carplay,subtitle:l.carplay_hint,radio:l.tile_radio,eq:l.tile_eq,settings:l.tile_settings,apps:l.tile_apps,toggle:mode==='day'?l.night:l.day}))$(k).textContent=v;
+ $('sun').hidden=mode==='day';$('moon').hidden=mode==='night';
+ $('photo').hidden=!image;$('vector').hidden=!!image;if(image)$('photo').src=image;
+ $('artName').textContent=p.artwork||'Built-in landscape';$('output').value=JSON.stringify(p,null,2);
+ for(const el of document.querySelectorAll('.caption')){
+  el.style.fontSize='';const base=w===1280?51:42;
+  el.style.fontSize=Math.min(base,base*el.parentNode.clientWidth*.31/Math.max(el.scrollWidth,1))+'px'
+ }
+ fit();$('save').disabled=false;
+ try{validate(p);if(p.artwork&&!image)throw Error('Choose '+p.artwork+' to restore your artwork.');
+ $('status').textContent='Day and night contrast checks passed.';$('status').className='status'}
+ catch(e){showError(e.message);$('save').disabled=true}
+}
+function sync(){
+ $('cards').value=profile.cards;
+ for(const k in data.limits)$(k).value=profile[k];
+ for(const k in data.tokens)$('color-'+k).value=profile[mode][k];
+ for(const k in data.labels)$('label-'+k).value=profile.labels[k];
+ for(const k of ['night','day'])$(k).setAttribute('aria-pressed',mode===k);
+ $('palette').textContent=mode==='night'?'Night palette':'Day palette';
+ for(const b of $('presets').children)b.setAttribute('aria-pressed',preset===b.id);
+ draw()
+}
+for(const [key,p] of Object.entries(data.presets)){
+ const b=document.createElement('button');b.id=key;b.textContent=key[0].toUpperCase()+key.slice(1);
+ b.onclick=()=>{profile=clone(p);image=null;preset=key;sync()};$('presets').append(b)
+}
+$('cards').onchange=e=>{profile.cards=e.target.value;draw()};$('size').onchange=draw;
+for(const k of ['night','day'])$(k).onclick=()=>{mode=k;sync()};
+$('reset').onclick=()=>{profile=clone(data.profile);image=data.image;preset=originPreset;sync()};
+$('clear').onclick=()=>{profile.artwork=null;image=null;draw()};
+$('pick').onclick=()=>$('image').click();$('load').onclick=()=>$('json').click();
+$('json').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{if(f.size>16384)throw Error('Profile exceeds 16 KiB');const p=JSON.parse(await f.text());validate(p);profile=p;image=null;preset='';sync()}catch(e){showError(e.message)}
+};
+$('image').onchange=e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(f.size>180000||!/^[-a-zA-Z0-9_]+\.(png|webp)$/.test(f.name)||!['image/png','image/webp'].includes(f.type))return showError('Use a PNG or WebP like car.webp up to 180 KB.');
+ const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{
+ if(img.width>1024||img.height>512)return showError('Use an image up to 1024 × 512.');
+ profile.artwork=f.name;image=reader.result;draw()};img.onerror=()=>showError('Cannot decode image');img.src=reader.result};reader.readAsDataURL(f)
+};
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('output').value+'\n'],{type:'application/json'}));a.download='my.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+};
+new ResizeObserver(fit).observe($('viewport'));sync();
+</script></html>

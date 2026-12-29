@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="346dp" android:height="116dp"
+    android:viewportWidth="346" android:viewportHeight="116">
+    <group android:translateX="-270" android:translateY="-68">
+        <!-- Static waveform and tuning scale. No artist, station or frequency is implied. -->
+        <path android:strokeColor="?attr/panelQuiet" android:strokeWidth="5" android:strokeLineCap="round"
+            android:pathData="M282,121V131 M291,117V135 M300,119V133 M309,108V144 M318,113V139 M327,110V142" />
+        <path android:strokeColor="?attr/panelInk" android:strokeWidth="5" android:strokeLineCap="round"
+            android:pathData="M336,95V157 M345,105V147 M354,113V139 M363,98V154 M372,89V163 M381,109V143 M390,117V135" />
+        <path android:strokeColor="?attr/panelAccent" android:strokeWidth="5" android:strokeLineCap="round"
+            android:pathData="M399,111V141 M408,96V156 M417,82V170 M426,77V175 M435,98V154 M444,105V147 M453,91V161 M462,96V156" />
+        <path android:strokeColor="?attr/panelInk" android:strokeWidth="5" android:strokeLineCap="round"
+            android:pathData="M471,116V136 M480,112V140 M489,118V134 M498,109V143 M507,102V150 M516,85V167 M525,95V157 M534,106V146 M543,117V135" />
+        <path android:strokeColor="?attr/panelQuiet" android:strokeWidth="5" android:strokeLineCap="round"
+            android:pathData="M552,99V153 M561,91V161 M570,107V145 M579,116V136 M588,120V132 M597,115V137 M606,121V131" />
+    </group>
+</vector>

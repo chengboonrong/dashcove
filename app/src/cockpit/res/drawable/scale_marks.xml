@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="618dp" android:height="42dp"
+    android:viewportWidth="618" android:viewportHeight="42">
+    <group android:translateX="-32" android:translateY="-184">
+        <path android:strokeColor="?attr/panelQuiet" android:strokeWidth="1.5" android:pathData="M38,198H641" />
+        <path android:strokeColor="?attr/panelQuiet" android:strokeWidth="2" android:pathData="M49,206V212 M59,206V212 M69,206V212 M79,206V212 M99,206V212 M109,206V212 M119,206V212 M129,206V212 M149,206V212 M159,206V212 M169,206V212 M179,206V212 M199,206V212 M209,206V212 M219,206V212 M229,206V212 M249,206V212 M259,206V212 M269,206V212 M279,206V212 M299,206V212 M309,206V212 M319,206V212 M329,206V212 M349,206V212 M359,206V212 M369,206V212 M379,206V212 M399,206V212 M409,206V212 M419,206V212 M429,206V212 M449,206V212 M459,206V212 M469,206V212 M479,206V212 M499,206V212 M509,206V212 M519,206V212 M529,206V212 M549,206V212 M559,206V212 M569,206V212 M579,206V212 M599,206V212 M609,206V212 M619,206V212 M629,206V212" />
+        <path android:strokeColor="?attr/panelInk" android:strokeWidth="2" android:pathData="M39,205V217 M89,205V217 M139,205V217 M189,205V217 M239,205V217 M289,205V217 M339,205V217 M389,205V217 M439,205V217 M489,205V217 M539,205V217 M589,205V217 M639,205V217" />
+        <path android:fillColor="#FF9858" android:pathData="M429,190L436,198V222H422V198Z" />
+    </group>
+</vector>

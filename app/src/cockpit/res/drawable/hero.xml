@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="192dp" android:height="96dp" android:viewportWidth="400" android:viewportHeight="200">
+    <path android:fillColor="?attr/panelAccent" android:fillAlpha="0.12" android:pathData="M170,94a80,80 0,1 0,160 0a80,80 0,1 0,-160 0"/>
+    <path android:fillColor="?attr/panelAccent" android:fillAlpha="0.18" android:pathData="M188,94a62,62 0,1 0,124 0a62,62 0,1 0,-124 0"/>
+    <path android:fillColor="?attr/panelAccent" android:pathData="M207,94a43,43 0,1 0,86 0a43,43 0,1 0,-86 0"/>
+    <path android:fillColor="?attr/mapRamp" android:pathData="M27,145L106,80L132,96L179,45L254,122L310,75L382,145Z"/>
+    <path android:fillColor="?attr/cabinTitle" android:pathData="M137,90L179,45L226,93L189,71L185,82L171,67Z"/>
+    <path android:fillColor="?attr/mapRoad" android:pathData="M18,154L75,111L128,134L172,100L244,137L310,75L386,154Z"/>
+    <path android:fillColor="?attr/mapWater" android:pathData="M18,154L100,134L145,148L201,122L260,145L314,106L386,154L329,164L88,164Z"/>
+    <path android:fillColor="?attr/panelAccent" android:pathData="M200,147Q332,149 249,161Q157,174 238,188H154Q110,171 223,159Q293,152 200,147Z"/>
+    <path android:strokeColor="?attr/panelInk" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M41,169H109M285,171H347M56,63H117M94,52H138M317,51H342"/>
+</vector>

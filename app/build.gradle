@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'io.github.donnyyu.cleandash'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'io.github.chengboonrong.dashcove'
+        // Android 8.0. TS18 units ship Android 10, older head units Android 8/9.
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig signingConfigs.debug
+        }
+        // Same Java and release settings. Only this optional APK includes the cockpit artwork.
+        cockpit {
+            initWith release
+            applicationIdSuffix '.cockpit'
+        }
+    }
+
+    // The studio supplies a content-addressed resource directory; source files stay intact.
+    def studio = providers.gradleProperty('cockpitStudio').orNull
+    if (studio != null) {
+        if (!(studio ==~ /[a-f0-9]{64}/)) throw new GradleException('Invalid Cockpit profile digest')
+        def resDir = rootProject.file(".studio/${studio}/res")
+        if (!new File(resDir, 'layout/home.xml').isFile()) throw new GradleException('Generate resources with tools/cockpit.py')
+        sourceSets.cockpit.res.srcDirs = [resDir]
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Plain Java and platform Views only: no AndroidX, no Kotlin, no network.
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

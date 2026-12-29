@@ -1,0 +1,10 @@
+# Notices
+
+CleanDash is released under the [MIT License](LICENSE).
+
+The TS7 builds derive from [CleanDash by DYu](https://github.com/donnyyu/CleanDash/tree/31098ff1d9d3f15041b8857eef15279d10216c2d). They use system typefaces and new XML graphics. The upstream font files and Material Icons are absent from the APKs.
+
+- **Gradle wrapper** (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) is from [Gradle](https://gradle.org), Apache License 2.0,
+  copied from [cleanyourtv](https://github.com/Gathin23/cleanyourtv).
+- **Topway TS10/TS18 package and screen names** in `Tiles.java` come from cbkii's notes in
+  [openlauncher-TW](https://github.com/cbkii/openlauncher-TW) (`ts18-nativeness-devkit/docs`), MIT.
