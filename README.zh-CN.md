@@ -4,27 +4,29 @@
 
 轻量、离线的 Android 车机桌面。对比三种布局，直接下载签名 APK，或自行构建。
 
-[Cockpit 和 Lite 源码](https://github.com/chengboonrong/dashcove/archive/refs/heads/main.zip) · [Harbor Glass 源码](https://github.com/chengboonrong/dashcove/archive/refs/tags/harbor-glass-v0.1.0.zip) · [定制 Cockpit](docs/CUSTOMIZE.md) · [构建](#构建与验收)
+[下载源码](https://github.com/chengboonrong/dashcove/archive/refs/tags/v0.3.0.zip) · [定制 Cockpit](docs/CUSTOMIZE.md) · [构建](#构建与验收)
 
 [English](README.md) · 简体中文
 
 ## 下载安装
 
-点击下表的 APK 链接下载，或在车机浏览器中输入短网址。三个版本均使用简体中文，支持 Android 8.0 及以上。请停车后安装，试用时保留原厂默认桌面。
+**内置简体中文和英语，默认跟随系统。** 长按时钟 → **语言 / Language** → 选择 **简体中文** 或 **English**。重启后保留选择。检测工具请点顶部语言按钮。
+
+请停车后安装，试用时保留原厂默认桌面。升级时选择对应的 APK 直接覆盖安装，即可保留已有设置。下方三个桌面版本支持 Android 8.0 及以上。
 
 | 下载 | 日间 | 夜间 |
 | --- | --- | --- |
-| **[Harbor Glass APK](https://github.com/chengboonrong/dashcove/releases/download/harbor-glass-v0.1.0/DashCove-Harbor-Glass.apk)**<br>预发布版<br>[is.gd/dashglass](https://is.gd/dashglass) | ![Harbor Glass 日间](docs/previews/Glass-1280x720-day.png) | ![Harbor Glass 夜间](docs/previews/Glass-1280x720-night.png) |
-| **[Cockpit APK](https://github.com/chengboonrong/dashcove/releases/download/v0.1.0/DashCove-Cockpit-0.1.0.apk)**<br>[is.gd/dashcove](https://is.gd/dashcove) | ![Cockpit 日间](docs/previews/Cockpit-1280x720-day.png) | ![Cockpit 夜间](docs/previews/Cockpit-1280x720-night.png) |
-| **[Lite APK](https://github.com/chengboonrong/dashcove/releases/download/v0.1.0/DashCove-Lite-0.1.0.apk)**<br>[is.gd/dashlite](https://is.gd/dashlite) | ![Lite 日间](docs/previews/Lite-1280x720-day.png) | ![Lite 夜间](docs/previews/Lite-1280x720-night.png) |
+| **[Harbor Glass APK](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Harbor-Glass.apk)** | ![Harbor Glass 日间](docs/previews/Glass-1280x720-day.png) | ![Harbor Glass 夜间](docs/previews/Glass-1280x720-night.png) |
+| **[Cockpit APK](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Cockpit.apk)** | ![Cockpit 日间](docs/previews/Cockpit-1280x720-day.png) | ![Cockpit 夜间](docs/previews/Cockpit-1280x720-night.png) |
+| **[Lite APK](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Lite.apk)** | ![Lite 日间](docs/previews/Lite-1280x720-day.png) | ![Lite 夜间](docs/previews/Lite-1280x720-night.png) |
 
-[Harbor Glass 银色轿车版](https://github.com/chengboonrong/dashcove/releases/tag/harbor-glass-v0.1.0) 为预发布版，提供悬浮底栏和六个可绑定的应用入口，可与[稳定版 Cockpit 和 Lite](https://github.com/chengboonrong/dashcove/releases/tag/v0.1.0) 共存。喜欢自己设计桌面可选 Cockpit，偏好大按键可选 Lite。
+**其他下载** · [Harbor Glass Ativa 版](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Harbor-Glass-Ativa.apk) · [Portable 银色轿车版](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Cockpit-Portable.apk) · [Portable Ativa 版](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Ativa-Portable.apk) · [DashCove 检测工具](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Check.apk)
 
-已安装 [Harbor Glass Ativa 版](https://github.com/chengboonrong/dashcove/releases/tag/harbor-glass-ativa-v0.1.0)？两个车款共用包名，直接覆盖安装即可更换车辆图片并保留快捷键。
+同一布局的银色轿车版和 Ativa 版共用包名，直接覆盖安装可保留快捷键。Portable（Android 9 及以上）沿用旧预览版测试签名，供原用户升级。检测工具支持 Android 6 及以上。[版本说明与校验值](https://github.com/chengboonrong/dashcove/releases/tag/v0.3.0) · [旧版下载](https://github.com/chengboonrong/dashcove/releases)
 
 ## 自定义主题
 
-Studio 用于定制 **Cockpit**，下方的 Harbor、Grove 和 Ember 都是 Cockpit 主题。Harbor Glass 是独立版本，另有[车辆图片与构建指南](https://github.com/chengboonrong/dashcove/blob/harbor-glass-v0.1.0/docs/HARBOR-GLASS.md)。
+Studio 用于定制 **Cockpit**，下方的 Harbor、Grove 和 Ember 都是 Cockpit 主题。Harbor Glass 是独立版本，另有[车辆图片与构建指南](docs/HARBOR-GLASS.md)。
 
 | 主题 | 日间 | 夜间 |
 | --- | --- | --- |
@@ -56,7 +58,7 @@ DashCove 基于 [CleanDash](https://github.com/donnyyu/CleanDash/tree/31098ff1d9
 
 - 轻触 **CarPlay**、**收音机**、**音效**、**设置** 打开车机已安装的应用。自动匹配失败时会列出候选项，点选即可绑定并打开。长按任意入口可以单独改绑，例如选择 TLink 或 SpeedPlay。选 **自动匹配** 可撤销该入口的改绑。
 - **Harbor Glass** 还可绑定 **导航** 和 **音乐**。点车辆打开 CarPlay，点表盘打开收音机。底栏与卡片共用应用绑定。
-- 点 **应用** 才会加载应用网格与图标。点图标打开应用，长按进入系统应用信息页。第三方名称优先采用应用提供的简体中文，品牌和缺少翻译的名称可能保留原文。
+- 点 **应用** 才会加载应用网格与图标。点图标打开应用，长按进入系统应用信息页。第三方应用名称优先采用与桌面语言匹配的翻译，品牌和缺少翻译的名称可能保留原文。
 - 点 **夜间** 或 **日间** 即可切换，长按进入暗屏。Harbor Glass 也可以点 **息屏**。暗屏保留微光时钟，轻触屏幕任意处恢复。暗屏只改变显示内容，背光由车机控制。
 - 进入 **应用 → 桌面设置** 或长按时钟可选择 **自动（跟随车灯或系统）**、日间、夜间、设为默认桌面或重置应用关联。首次使用为自动。车灯联动依赖固件，手动选择会保存。
 - 路网、车和波形均为静态装饰，无导航、车况或音频含义。桌面负责打开已有应用，CarPlay 协议、地图和调频功能由相应应用及车机提供。
@@ -75,23 +77,25 @@ DashCove 基于 [CleanDash](https://github.com/donnyyu/CleanDash/tree/31098ff1d9
 
 使用 JDK 17、Android SDK 34 和项目内的 Gradle wrapper。设置 `ANDROID_HOME`，或在本地 `local.properties` 中指定 `sdk.dir`。
 
-### Lite & Cockpit (`main`)
+### Lite & Cockpit
 
 ```sh
-./gradlew testReleaseUnitTest lintRelease assembleRelease
+./gradlew :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease
 ./gradlew testCockpitUnitTest lintCockpit assembleCockpit
 ```
 
 产物位于 `app/build/outputs/apk/release/app-release.apk` 和 `app/build/outputs/apk/cockpit/app-cockpit.apk`。两个构建均启用 R8 和资源压缩。使用本机 Android 调试证书签署，仅用于本地试装。覆盖安装需要相同签名。
 
-### Harbor Glass 银色轿车版
+### Harbor Glass、Portable 和检测工具
 
-下载并解压 [Harbor Glass 源码 ZIP](https://github.com/chengboonrong/dashcove/archive/refs/tags/harbor-glass-v0.1.0.zip)，使用相同的 JDK 和 SDK，在解压后的项目目录运行以下命令。
+在相同源码目录下运行以下命令。车辆图片默认为银色轿车，也可按[图片指南](docs/HARBOR-GLASS.md)替换成本地 WebP。
 
 ```sh
 ./gradlew testGlassUnitTest lintGlass assembleGlass
+./gradlew testPortableUnitTest lintPortable assemblePortable
+./gradlew :checker:testReleaseUnitTest :checker:lintRelease :checker:assembleRelease
 ```
 
-安装前需要为 `app/build/outputs/apk/glass/app-glass-unsigned.apk` 签名。更换车辆图片和签名步骤见 [Harbor Glass 指南](https://github.com/chengboonrong/dashcove/blob/harbor-glass-v0.1.0/docs/HARBOR-GLASS.md)。
+这三个构建产物需要签名后才能安装，详见[签名与更新说明](docs/RELEASE.md)。
 
-最低 Android 8.0（API 26），目标 API 34。仅使用 Java、平台 View 和 XML。无第三方运行库、联网权限、通知读取、常驻服务或轮询时钟。详见[性能预算与选型](docs/TS7.md)、[版权说明](NOTICE.md)及 [MIT 许可](LICENSE)。
+目标 API 34。仅使用 Java、平台 View 和 XML。无第三方运行库、联网权限、通知读取、常驻服务或轮询时钟。详见[性能预算与选型](docs/TS7.md)、[版权说明](NOTICE.md)及 [MIT 许可](LICENSE)。

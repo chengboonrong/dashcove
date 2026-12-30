@@ -10,7 +10,7 @@ function selectPreview(buttons, selected) {
   buttons.forEach(button => button.setAttribute('aria-pressed', String(button === selected)))
   const layout = document.querySelector('[data-layout][aria-pressed="true"]').dataset.layout
   const mode = document.querySelector('[data-mode][aria-pressed="true"]').dataset.mode
-  screenImage.src = 'previews/' + layout + '-1280x720-' + mode + '.png'
+  screenImage.src = 'previews/' + layout + '-1280x720-' + mode + '-en.png'
   screenImage.alt = descriptions[layout] + ' in ' + mode + ' mode'
 }
 for (const buttons of [layouts, modes]) {

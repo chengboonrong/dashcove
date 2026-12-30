@@ -16,7 +16,7 @@ To revise a design, say “Keep my current profile. Make a second version with t
 
 ## Start visually
 
-Open **Studio.html** from the extracted folder in a modern browser. On GitHub, download the project first. Choose Harbor, Grove or Ember. Switch the preview size and day/night mode, then adjust controls. The left/right switch moves the shortcut column. The dock order stays fixed. The labels panel changes Home text only. The clock uses a sample time.
+Open **Studio.html** from the extracted folder in a modern browser. On GitHub, download the project first. Choose Harbor, Grove or Ember. Switch the preview size and day/night mode, then adjust controls. The left/right switch moves the shortcut column. The dock order stays fixed. The labels panel changes Home text only. Unchanged labels follow the launcher language. Custom labels remain as entered in both languages. The clock uses a sample time.
 
 Save before choosing a different preset. **Save profile** downloads my.json. Put it in a folder named private inside this project. Keep your image beside it. The JSON stores a filename only. Opening an exported JSON in the browser requires selecting the image again. The agent can read both from disk. The preview contains embedded artwork when generated from a personal file. Treat it as private too.
 
