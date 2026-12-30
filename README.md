@@ -1,6 +1,6 @@
 # DashCove
 
-[Visit DashCove](https://chengboonrong.github.io/dashcove/) · [Watch the 24-second intro](https://chengboonrong.github.io/dashcove/media/dashcove.mp4)
+[Visit DashCove](https://chengboonrong.github.io/dashcove/) · [Watch the 24-second intro](https://chengboonrong.github.io/dashcove/media/dashcove.mp4?v=glass1)
 
 An offline Android launcher for car head units. Compare three layouts, then download a signed APK or build your own.
 

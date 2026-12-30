@@ -1,6 +1,6 @@
 # DashCove
 
-[项目主页](https://chengboonrong.github.io/dashcove/) · [观看介绍视频](https://chengboonrong.github.io/dashcove/media/dashcove.mp4)
+[项目主页](https://chengboonrong.github.io/dashcove/) · [观看介绍视频](https://chengboonrong.github.io/dashcove/media/dashcove.mp4?v=glass1)
 
 轻量、离线的 Android 车机桌面。对比三种布局，直接下载签名 APK，或自行构建。
 
