@@ -16,11 +16,16 @@
 
 | 下载 | 日间 | 夜间 |
 | --- | --- | --- |
-| **[Harbor Glass APK](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Harbor-Glass.apk)** | ![Harbor Glass 日间](docs/previews/Glass-1280x720-day.png) | ![Harbor Glass 夜间](docs/previews/Glass-1280x720-night.png) |
-| **[Cockpit APK](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Cockpit.apk)** | ![Cockpit 日间](docs/previews/Cockpit-1280x720-day.png) | ![Cockpit 夜间](docs/previews/Cockpit-1280x720-night.png) |
-| **[Lite APK](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Lite.apk)** | ![Lite 日间](docs/previews/Lite-1280x720-day.png) | ![Lite 夜间](docs/previews/Lite-1280x720-night.png) |
+| **[Harbor Glass APK](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Harbor-Glass.apk)**<br>[is.gd/dcglass3](https://is.gd/dcglass3) | ![Harbor Glass 日间](docs/previews/Glass-1280x720-day.png) | ![Harbor Glass 夜间](docs/previews/Glass-1280x720-night.png) |
+| **[Cockpit APK](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Cockpit.apk)**<br>[is.gd/dccockpit3](https://is.gd/dccockpit3) | ![Cockpit 日间](docs/previews/Cockpit-1280x720-day.png) | ![Cockpit 夜间](docs/previews/Cockpit-1280x720-night.png) |
+| **[Lite APK](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Lite.apk)**<br>[is.gd/dclite3](https://is.gd/dclite3) | ![Lite 日间](docs/previews/Lite-1280x720-day.png) | ![Lite 夜间](docs/previews/Lite-1280x720-night.png) |
 
-**其他下载** · [Harbor Glass Ativa 版](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Harbor-Glass-Ativa.apk) · [Portable 银色轿车版](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Cockpit-Portable.apk) · [Portable Ativa 版](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Ativa-Portable.apk) · [DashCove 检测工具](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Check.apk)
+| 其他下载 | 车机短网址 | Android |
+| --- | --- | --- |
+| [Harbor Glass Ativa 版](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Harbor-Glass-Ativa.apk) | [is.gd/dcativa3](https://is.gd/dcativa3) | 8+ |
+| [Portable 银色轿车版](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Cockpit-Portable.apk) | [is.gd/dcport3](https://is.gd/dcport3) | 9+ |
+| [Portable Ativa 版](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Ativa-Portable.apk) | [is.gd/dcporta3](https://is.gd/dcporta3) | 9+ |
+| [DashCove 检测工具](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Check.apk) | [is.gd/dccheck3](https://is.gd/dccheck3) | 6+ |
 
 同一布局的银色轿车版和 Ativa 版共用包名，直接覆盖安装可保留快捷键。Portable（Android 9 及以上）沿用旧预览版测试签名，供原用户升级。检测工具支持 Android 6 及以上。[版本说明与校验值](https://github.com/chengboonrong/dashcove/releases/tag/v0.3.0) · [旧版下载](https://github.com/chengboonrong/dashcove/releases)
 

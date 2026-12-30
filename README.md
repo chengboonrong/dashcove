@@ -16,11 +16,16 @@ Install while parked and keep the factory Home selected during testing. To keep 
 
 | Download | Day | Night |
 | --- | --- | --- |
-| **[Harbor Glass APK](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Harbor-Glass.apk)** | ![Harbor Glass day](docs/previews/Glass-1280x720-day-en.png) | ![Harbor Glass night](docs/previews/Glass-1280x720-night-en.png) |
-| **[Cockpit APK](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Cockpit.apk)** | ![Cockpit day](docs/previews/Cockpit-1280x720-day-en.png) | ![Cockpit night](docs/previews/Cockpit-1280x720-night-en.png) |
-| **[Lite APK](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Lite.apk)** | ![Lite day](docs/previews/Lite-1280x720-day-en.png) | ![Lite night](docs/previews/Lite-1280x720-night-en.png) |
+| **[Harbor Glass APK](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Harbor-Glass.apk)**<br>[is.gd/dcglass3](https://is.gd/dcglass3) | ![Harbor Glass day](docs/previews/Glass-1280x720-day-en.png) | ![Harbor Glass night](docs/previews/Glass-1280x720-night-en.png) |
+| **[Cockpit APK](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Cockpit.apk)**<br>[is.gd/dccockpit3](https://is.gd/dccockpit3) | ![Cockpit day](docs/previews/Cockpit-1280x720-day-en.png) | ![Cockpit night](docs/previews/Cockpit-1280x720-night-en.png) |
+| **[Lite APK](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Lite.apk)**<br>[is.gd/dclite3](https://is.gd/dclite3) | ![Lite day](docs/previews/Lite-1280x720-day-en.png) | ![Lite night](docs/previews/Lite-1280x720-night-en.png) |
 
-**Other downloads** · [Harbor Glass Ativa](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Harbor-Glass-Ativa.apk) · [Portable Silver](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Cockpit-Portable.apk) · [Portable Ativa](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Ativa-Portable.apk) · [DashCove Check](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Check.apk)
+| More downloads | Short link | Android |
+| --- | --- | --- |
+| [Harbor Glass Ativa](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Harbor-Glass-Ativa.apk) | [is.gd/dcativa3](https://is.gd/dcativa3) | 8+ |
+| [Portable Silver](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Cockpit-Portable.apk) | [is.gd/dcport3](https://is.gd/dcport3) | 9+ |
+| [Portable Ativa](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Ativa-Portable.apk) | [is.gd/dcporta3](https://is.gd/dcporta3) | 9+ |
+| [DashCove Check](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Check.apk) | [is.gd/dccheck3](https://is.gd/dccheck3) | 6+ |
 
 Silver and Ativa share one package per layout. Installing one over the other changes the car and keeps your shortcuts. Portable (Android 9+) is for users of the earlier test-signed preview. Check (Android 6+) reports the head unit’s capabilities. [Release notes and checksums](https://github.com/chengboonrong/dashcove/releases/tag/v0.3.0) · [Old releases](https://github.com/chengboonrong/dashcove/releases)
 
