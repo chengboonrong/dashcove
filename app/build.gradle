@@ -22,11 +22,33 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
             signingConfig signingConfigs.debug
         }
-        // Same Java and release settings. Only this optional APK includes the cockpit artwork.
+        glass {
+            initWith release
+            applicationIdSuffix '.glass'
+            versionNameSuffix '-glass'
+            signingConfig null
+        }
         cockpit {
             initWith release
             applicationIdSuffix '.cockpit'
         }
+    }
+
+    // Glass keeps personal artwork outside tracked resources.
+    def glassArt = providers.gradleProperty('glassArt').getOrElse('silver')
+    if (!(glassArt ==~ /[a-zA-Z0-9_-]+/)) throw new GradleException('Invalid artwork name')
+    // The stock sedan fills more of its transparent canvas than typical custom cutouts.
+    buildTypes.glass.resValue 'bool', 'glass_sedan', (glassArt == 'silver').toString()
+    def image = rootProject.file(glassArt == 'silver' ? 'profiles/silver.webp' : "private/${glassArt}.webp")
+    def artDir = layout.buildDirectory.dir("generated/glassArt/${glassArt}")
+    def artwork = tasks.register('prepareGlassArt', Sync) {
+        from(image) { rename { 'glass_vehicle.webp' } }
+        into(artDir.map { it.dir('drawable-nodpi') })
+    }
+    sourceSets.glass.res.srcDir(artDir)
+    tasks.matching { it.name == 'preGlassBuild' }.configureEach {
+        dependsOn artwork
+        doFirst { if (!image.isFile()) throw new GradleException('Missing Glass WebP') }
     }
 
     // The studio supplies a content-addressed resource directory; source files stay intact.

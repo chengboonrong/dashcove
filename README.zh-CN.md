@@ -1,5 +1,9 @@
 # DashCove
 
+**[下载 Harbor Glass 银色轿车版](https://github.com/chengboonrong/dashcove/releases/download/harbor-glass-v0.1.0/DashCove-Harbor-Glass.apk)** · [构建与操作说明](docs/HARBOR-GLASS.md)
+
+Harbor Glass 支持 Android 8 及以上，可与 Cockpit 和 Lite 共存。银色轿车版与 Ativa 版共用包名和设置，可直接覆盖安装。
+
 [项目主页](https://chengboonrong.github.io/dashcove/) · [观看介绍视频](https://chengboonrong.github.io/dashcove/media/dashcove.mp4)
 
 Cockpit · [is.gd/dashcove](https://is.gd/dashcove)　 Lite · [is.gd/dashlite](https://is.gd/dashlite)

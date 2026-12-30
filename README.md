@@ -1,5 +1,9 @@
 # DashCove
 
+**[Download Harbor Glass · Silver](https://github.com/chengboonrong/dashcove/releases/download/harbor-glass-v0.1.0/DashCove-Harbor-Glass.apk)** · [Build and controls](docs/HARBOR-GLASS.md)
+
+Harbor Glass adds a map backdrop, six configurable shortcuts and a floating dock. It installs alongside Cockpit and Lite on Android 8+. Silver and Ativa are interchangeable artwork choices for the same app.
+
 [Visit DashCove](https://chengboonrong.github.io/dashcove/) · [Watch the 24-second intro](https://chengboonrong.github.io/dashcove/media/dashcove.mp4)
 
 Cockpit · [is.gd/dashcove](https://is.gd/dashcove)　 Lite · [is.gd/dashlite](https://is.gd/dashlite)
