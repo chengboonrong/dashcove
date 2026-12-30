@@ -34,8 +34,8 @@ jobs:
 
       - name: Test profiles and verify the public studio
         run: python3 -m unittest discover -s tests
-      - name: Test, lint and build both stock layouts
-        run: ./gradlew --no-daemon testReleaseUnitTest lintRelease assembleRelease testCockpitUnitTest lintCockpit assembleCockpit
+      - name: Test, lint and build every launcher and the checker
+        run: ./gradlew --no-daemon testReleaseUnitTest lintRelease assembleRelease testCockpitUnitTest lintCockpit assembleCockpit testGlassUnitTest lintGlass assembleGlass testPortableUnitTest lintPortable assemblePortable
       - name: Verify a custom build
         run: python3 tools/cockpit.py build profiles/grove.json
 
@@ -46,5 +46,6 @@ jobs:
           name: dashcove-${{ github.sha }}
           path: |
             app/build/reports/
+            checker/build/reports/
           if-no-files-found: ignore
           retention-days: 14

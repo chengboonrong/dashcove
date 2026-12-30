@@ -2,7 +2,13 @@
 
 The public Cockpit APK uses the Harbor colors with the Silver profile. Build it with `python3 tools/cockpit.py build profiles/silver.json`. Use `./gradlew testReleaseUnitTest lintRelease assembleRelease` for Lite. The stock Cockpit layout and Studio presets keep the landscape.
 
-Local builds use a debug certificate. The maintainer signs both distributed APKs separately with the same private release key and verifies the sole signer with `apksigner verify --verbose --print-certs`. The certificate SHA-256 fingerprint for v0.1.0 is `527fad1de356e37d17ab0699ca6963c81939c3752504aeeb15289f6965cc7e86`. Check published APKs against SHA256SUMS.txt. Locally signed builds cannot update the GitHub APKs in place.
+Local Cockpit and Lite builds use a debug certificate. The maintainer signs the distributed Cockpit, Lite, Harbor Glass and checker APKs separately with the same private release key and verifies the sole signer with `apksigner verify --verbose --print-certs`. The certificate SHA-256 fingerprint for v0.1.0 is `527fad1de356e37d17ab0699ca6963c81939c3752504aeeb15289f6965cc7e86`. Check published APKs against SHA256SUMS.txt. Locally signed builds cannot update the GitHub APKs in place.
+
+## Bilingual release
+
+Build the additional launchers with `./gradlew assembleGlass assemblePortable`. These use the included Silver artwork. For personal artwork, supply `-PglassArt=mycar` with a local `private/mycar.webp`. This property applies to both layouts. Build the compatibility checker with `./gradlew :checker:assembleRelease`. All three targets produce unsigned APKs.
+
+The two legacy Portable updates retain the original test certificate for in-place updates. Its SHA-256 fingerprint is `ef0de1f5433952727080dd48514f8420f88cdb1bdd337b51f70e954a4180bbbc`. Keep these separate from the release-key editions. The APKs are shrunk and non-debuggable. For a new install, prefer Cockpit, Lite or Harbor Glass.
 
 ## Before making a public fork
 

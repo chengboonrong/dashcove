@@ -25,7 +25,17 @@ enum HomeTheme {
     }
 
     private static SharedPreferences prefs(Context context) {
-        return context.getSharedPreferences("home", Context.MODE_PRIVATE);
+        SharedPreferences prefs = context.getSharedPreferences("home", Context.MODE_PRIVATE);
+        // Portable 0.2.2 stored the theme as the settings row number.
+        if (prefs.contains("mode")) {
+            int mode = prefs.getInt("mode", 0);
+            SharedPreferences.Editor edit = prefs.edit().remove("mode");
+            if (!prefs.contains("theme") && (mode == 1 || mode == 2)) {
+                edit.putString("theme", (mode == 1 ? DAY : NIGHT).name());
+            }
+            edit.apply();
+        }
+        return prefs;
     }
 
     static boolean automatic(Context context) {

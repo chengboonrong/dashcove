@@ -1,6 +1,7 @@
 package io.github.donnyyu.cleandash;
 
 import android.app.Activity;
+import io.github.chengboonrong.dashcove.Language;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
@@ -31,7 +32,16 @@ import java.util.List;
 import java.util.TimeZone;
 
 public class MainActivity extends Activity {
-    private final ClockText clock = new ClockText();
+    interface ExpandedHome {
+        void bind(HomeTheme theme, java.util.function.BiConsumer<Tiles.Tile, Boolean> open, Runnable blackout);
+    }
+
+    private ClockText clock;
+
+    @Override protected void attachBaseContext(Context base) {
+        super.attachBaseContext(Language.wrap(base));
+    }
+
     private final AppList.Query query = new AppList.Query();
     private HomeTheme shown;
     private TextView time;
@@ -53,6 +63,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         setTheme(HomeTheme.current(this).style);
         super.onCreate(state);
+        clock = new ClockText(getResources().getConfiguration().getLocales().get(0));
         headlightsChanged = NightMode.register(this, this::refreshTheme);
         if (state != null && state.getBoolean("blackout")) showBlackout();
     }
@@ -164,7 +175,8 @@ public class MainActivity extends Activity {
         shown = theme;
         Context context = theme.applyWindow(this);
         ViewGroup content = findViewById(android.R.id.content);
-        setContentView(LayoutInflater.from(context).inflate(R.layout.home, content, false));
+        View home = LayoutInflater.from(context).inflate(R.layout.home, content, false);
+        setContentView(home);
 
         time = findViewById(R.id.clock);
         date = findViewById(R.id.date);
@@ -174,8 +186,10 @@ public class MainActivity extends Activity {
             return true;
         });
         TextView toggle = findViewById(R.id.toggle);
-        toggle.setText(theme.toggleLabel);
-        toggle.setCompoundDrawablesWithIntrinsicBounds(0, theme.toggleIcon, 0, 0);
+        if (!(home instanceof ExpandedHome)) {
+            toggle.setText(theme.toggleLabel);
+            toggle.setCompoundDrawablesWithIntrinsicBounds(0, theme.toggleIcon, 0, 0);
+        }
         toggle.setContentDescription(getString(R.string.toggle_hint, getString(theme.toggleLabel)));
         toggle.setOnClickListener(v -> {
             boolean automatic = HomeTheme.automatic(this);
@@ -188,6 +202,24 @@ public class MainActivity extends Activity {
         });
         findViewById(R.id.apps).setOnClickListener(v -> openApps(null));
 
+        if (home instanceof ExpandedHome) {
+            ((ExpandedHome) home).bind(theme, this::open, this::showBlackout);
+        } else {
+            fitTiles(theme);
+        }
+        for (Tiles.Tile tile : Tiles.ALL) bindTile(findViewById(tile.view), tile, this::open);
+        if (reopen) openApps(scroll);
+    }
+
+    static void bindTile(View target, Tiles.Tile tile, java.util.function.BiConsumer<Tiles.Tile, Boolean> open) {
+        target.setOnClickListener(v -> open.accept(tile, false));
+        target.setOnLongClickListener(v -> {
+            open.accept(tile, true);
+            return true;
+        });
+    }
+
+    private void fitTiles(HomeTheme theme) {
         TextView carplay = findViewById(R.id.carplay);
         carplay.setText(carPlayLabel(theme));
         float art = getResources().getFraction(R.fraction.illustration_width, 1, 1);
@@ -204,15 +236,6 @@ public class MainActivity extends Activity {
             carplay.addOnLayoutChangeListener(fit);
             findViewById(R.id.radio).addOnLayoutChangeListener(fit);
         }
-        for (Tiles.Tile tile : Tiles.ALL) {
-            View target = findViewById(tile.view);
-            target.setOnClickListener(v -> open(tile, false));
-            target.setOnLongClickListener(v -> {
-                open(tile, true);
-                return true;
-            });
-        }
-        if (reopen) openApps(scroll);
     }
 
     private void openApps(Parcelable scroll) {
@@ -269,12 +292,17 @@ public class MainActivity extends Activity {
 
     private void showOptions() {
         query.cancel();
-        String[] themes = {getString(R.string.follow_lights), getString(R.string.day), getString(R.string.night)};
+        String[] themes = {getString(R.string.follow_lights), getString(R.string.day), getString(R.string.night),
+                getString(R.string.language)};
         int selected = HomeTheme.automatic(this) ? 0 : shown == HomeTheme.DAY ? 1 : 2;
         AlertDialog.Builder options = new AlertDialog.Builder(time.getContext());
         options.setTitle(R.string.options_help);
         show(options.setSingleChoiceItems(themes, selected, (d, which) -> {
                     d.dismiss();
+                    if (which == 3) {
+                        show(Language.picker(this, time.getContext(), R.string.language, R.string.system_language));
+                        return;
+                    }
                     chooseTheme(which == 0 ? null : which == 1 ? HomeTheme.DAY : HomeTheme.NIGHT);
                 })
                 .setNeutralButton(R.string.menu_home, (d, which) -> HomeRole.request(this))

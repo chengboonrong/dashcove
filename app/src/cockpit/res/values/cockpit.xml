@@ -4,7 +4,7 @@
     <color name="dock_day">#FAFBFA</color>
     <color name="pressed_night">#30465C</color>
     <color name="pressed_day">#CCDDE9</color>
-    <string name="app_name">极简座舱</string>
+    <string name="app_name">DashCove Cockpit</string>
     <color name="muted">#B2C9DB</color>
     <color name="subtitle_day">#45627C</color>
     <attr name="cabinFloor" format="color" />

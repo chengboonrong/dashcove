@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">DashCove Check</string>
+    <string name="title">Compatibility checker</string>
+    <string name="refresh">Refresh</string>
+    <string name="done">Close</string>
+    <string name="ready">ARM64 supported</string>
+    <string name="classic">Use standard DashCove</string>
+    <string name="old">Android version too old</string>
+    <string name="unknown">Cannot confirm compatibility</string>
+    <string name="good">Android 9+ and ARM64 apps supported. Test vehicle controls while parked.</string>
+    <string name="version">Cockpit, Lite and Harbor Glass support Android 8+. Portable needs Android 9+.</string>
+    <string name="arch">Use the Java editions, including Portable. Only the older ARM64 preview needs arm64-v8a.</string>
+    <string name="both">Use Cockpit, Lite or Harbor Glass on Android 8. Portable needs Android 9+.</string>
+    <string name="legacy">Cockpit, Lite and Harbor Glass need Android 8 or newer. Portable needs Android 9+.</string>
+    <string name="missing">Android did not report a consistent list of supported app architectures.</string>
+    <string name="system">Android system</string>
+    <string name="abis">Supported CPU ABIs</string>
+    <string name="ram">Memory</string>
+    <string name="display">Screen</string>
+    <string name="bits64">64-bit apps supported</string>
+    <string name="bits32">32-bit apps only</string>
+    <string name="na">Unknown</string>
+    <string name="memory">%1$s GiB available</string>
+    <string name="total">%1$s GiB total RAM</string>
+    <string name="dpi">%1$d dpi · Android display density</string>
+    <string name="privacy">Offline check · No permissions · No changes to Home</string>
+    <string name="language">Language</string>
+    <string name="system_language">Use system language</string>
+</resources>

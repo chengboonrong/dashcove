@@ -15,7 +15,7 @@ public class ClockTextTest {
         Locale original = Locale.getDefault();
         try {
             Locale.setDefault(Locale.US);
-            ClockText clock = new ClockText();
+            ClockText clock = new ClockText(Locale.SIMPLIFIED_CHINESE);
             Date now = Date.from(Instant.parse("2026-12-29T09:21:00Z"));
             TimeZone malaysia = TimeZone.getTimeZone("Asia/Kuala_Lumpur");
             assertEquals("17:21", clock.time(now, malaysia));
@@ -31,8 +31,18 @@ public class ClockTextTest {
     }
 
     @Test
+    public void englishDateUsesLocalDayAnd24HourClock() {
+        ClockText clock = new ClockText(Locale.ENGLISH);
+        Date now = Date.from(Instant.parse("2026-12-31T16:03:00Z"));
+        TimeZone malaysia = TimeZone.getTimeZone("Asia/Kuala_Lumpur");
+        assertEquals("Thu, 31 Dec", clock.date(now, TimeZone.getTimeZone("UTC")));
+        assertEquals("Fri, 1 Jan", clock.date(now, malaysia));
+        assertEquals("00:03", clock.time(now, malaysia));
+    }
+
+    @Test
     public void sameFormatterFollowsZoneAndRollsOverAtMidnight() {
-        ClockText clock = new ClockText();
+        ClockText clock = new ClockText(Locale.SIMPLIFIED_CHINESE);
         Date now = Date.from(Instant.parse("2026-12-31T16:03:00Z"));
         TimeZone utc = TimeZone.getTimeZone("UTC");
         TimeZone malaysia = TimeZone.getTimeZone("Asia/Kuala_Lumpur");

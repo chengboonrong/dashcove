@@ -68,12 +68,15 @@ final class Tiles {
     }
 
     static ComponentName getPick(Context context, Tile tile) {
-        String saved = prefs(context).getString(tile.id, null);
+        SharedPreferences store = prefs(context);
+        // Older Portable builds stored uppercase enum names.
+        String saved = store.getString(tile.id, store.getString(tile.id.toUpperCase(java.util.Locale.ROOT), null));
         return saved == null ? null : ComponentName.unflattenFromString(saved);
     }
 
     static void setPick(Context context, Tile tile, ComponentName component) {
         SharedPreferences.Editor editor = prefs(context).edit();
+        editor.remove(tile.id.toUpperCase(java.util.Locale.ROOT));
         if (component == null) {
             editor.remove(tile.id);
         } else {

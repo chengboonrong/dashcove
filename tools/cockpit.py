@@ -134,11 +134,23 @@ def resources(target, p, data):
                 tree.find(f"color[@name='dock_{mode}']").text = p[mode][key]
             else:
                 style.find(f"item[@name='{attr}']").text = p[mode][key]
+    # Unchanged preset labels follow the language selected in the launcher.
+    # Explicit edits are literal labels in both languages.
+    stock = read(DEFAULT)[0]['labels']
+    chinese = target/'values-zh/strings.xml'
+    translated = ET.parse(chinese)
     for key, value in p['labels'].items():
+        if value == stock[key]:
+            continue
+        localized = translated.find(f"string[@name='{key}']")
+        if localized is None:
+            localized = ET.SubElement(translated.getroot(), 'string', name=key)
+        localized.text = value
         node = tree.find(f"string[@name='{key}']")
         if node is None:
             node = ET.SubElement(tree.getroot(),'string',name=key)
         node.text = value
+    translated.write(chinese, encoding="utf-8")
     tree.write(f, encoding='utf-8')
     f = target/'layout/home.xml'
     tree = ET.parse(f)

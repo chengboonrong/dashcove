@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="title">42sp</dimen>
+    <dimen name="clock">92sp</dimen>
+    <dimen name="date">25sp</dimen>
+    <dimen name="tile_inset">29dp</dimen>
+    <dimen name="panel_radius">20dp</dimen>
+    <dimen name="grid_gap">16dp</dimen>
+    <dimen name="card_depth">4dp</dimen>
+    <dimen name="row_gap">12dp</dimen>
+</resources>

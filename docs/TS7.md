@@ -4,7 +4,7 @@ The base is [CleanDash main at 31098ff](https://github.com/donnyyu/CleanDash/com
 
 ## Plan and limits set before implementation
 
-Keep Gradle 8.9, AGP 8.5.2, Java 17, SDK levels 26/34, release shrinking and signing fallback, the keyword tests, vendor launch order, Home opt-in and Topway light signals. Change the application ID, manifest, activities, app list, home XML, themes and Chinese strings. Drop the notification service, player, old layouts, car pictures, fonts and unused graphics. Use the written geometry and four controls where the two illustrations differ.
+Keep Gradle 8.9, AGP 8.5.2, Java 17, SDK levels 26/34 (28/34 for Portable), release shrinking and signing fallback, the keyword tests, vendor launch order, Home opt-in and Topway light signals. Change the application ID, manifest, activities, app list, home XML, themes and Chinese strings. Drop the notification service, player, old layouts, car pictures, fonts and unused graphics. Use the written geometry and four controls where the two illustrations differ.
 
 | Whole launcher, release build | Limit | Check |
 | --- | ---: | --- |
@@ -16,7 +16,7 @@ Keep Gradle 8.9, AGP 8.5.2, Java 17, SDK levels 26/34, release shrinking and sig
 
 The storage allowance covers Android's compiled code and filesystem overhead for a sub-300 kB app. The PSS budgets reserve at most about 4% of a possible 1 GiB device at rest and 6.25% during interaction. Run at least 20 cycles after warm-up, without a forced collection. Do not retain an app list on Home. The drawer has one icon worker, a queue of at most 48 pending loads and no process-wide icon cache. Cancel outstanding loads on close. Report observed sample maxima separately from guarantees about unseen spikes. Do not increase a budget to fit a measurement.
 
-Check both 1024×600 and 1280×720 with an English system. Require Simplified Chinese Home controls, a 24-hour minute clock, day/night geometry that stays fixed, a tap to exit blackout, working long-press choices and HOME opt-in. Check for zero requested permissions, services, network access, runtime dependencies, unexpected packaged bitmaps and polling timers. The Silver profile includes a single WebP car image. Run release unit tests, lint, signing checks and side-by-side install. Keep emulator evidence separate from TS7-only checks.
+Check English and Simplified Chinese at 1024×600 and 1280×720. Verify the language switch and persistence, a 24-hour minute clock, day/night geometry that stays fixed, a tap to exit blackout, working long-press choices and HOME opt-in. Check for zero requested permissions, services, network access, runtime dependencies, unexpected packaged bitmaps and polling timers. The Silver profile includes a single WebP car image. Run release unit tests, lint, signing checks and side-by-side install. Keep emulator evidence separate from TS7-only checks.
 
 ## Optional cockpit build
 

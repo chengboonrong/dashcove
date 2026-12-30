@@ -42,9 +42,10 @@ final class AppList {
     }
 
     List<App> forDisplay() {
-        Configuration chinese = new Configuration();
-        chinese.setLocale(Locale.SIMPLIFIED_CHINESE);
-        return load(chinese);
+        Configuration language = new Configuration();
+        Locale locale = context.getResources().getConfiguration().getLocales().get(0);
+        language.setLocale("zh".equals(locale.getLanguage()) ? Locale.SIMPLIFIED_CHINESE : Locale.ENGLISH);
+        return load(language);
     }
 
     private List<App> load(Configuration language) {
@@ -61,12 +62,12 @@ final class AppList {
             ComponentName component = new ComponentName(activity.packageName, activity.name);
             apps.add(new App(component, label(pm, info, language)));
         }
-        Collator collator = language == null ? Collator.getInstance() : Collator.getInstance(Locale.SIMPLIFIED_CHINESE);
+        Collator collator = language == null ? Collator.getInstance() : Collator.getInstance(language.getLocales().get(0));
         apps.sort((a, b) -> collator.compare(a.label, b.label));
         return apps;
     }
 
-    /** Ask an app for its own Chinese translation. Literal names and brand names stay intact. */
+    /** Ask an app for its own translation of the display label. Literal names and brand names stay intact. */
     private String label(PackageManager pm, ResolveInfo info, Configuration language) {
         ActivityInfo a = info.activityInfo;
         if (language != null && info.nonLocalizedLabel == null && a.nonLocalizedLabel == null) {
@@ -95,7 +96,7 @@ final class AppList {
             if (pending != null) return;
             pending = new Thread(() -> {
                 Thread worker = Thread.currentThread();
-                Runnable result = lookup.apply(new AppList(owner.getApplicationContext()));
+                Runnable result = lookup.apply(new AppList(owner));
                 owner.runOnUiThread(() -> {
                     if (pending != worker) return;
                     pending = null;

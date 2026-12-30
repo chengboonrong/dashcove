@@ -5,14 +5,16 @@ plugins {
 android {
     namespace 'io.github.donnyyu.cleandash'
     compileSdk 34
+    bundle { language { enableSplit = false } }
+    sourceSets.main.java.srcDir rootProject.file('shared/java')
 
     defaultConfig {
         applicationId 'io.github.chengboonrong.dashcove'
         // Android 8.0. TS18 units ship Android 10, older head units Android 8/9.
         minSdk 26
         targetSdk 34
-        versionCode 1
-        versionName '0.1.0'
+        versionCode 6
+        versionName '0.3.0'
     }
 
     buildTypes {
@@ -22,12 +24,50 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
             signingConfig signingConfigs.debug
         }
-        // Same Java and release settings. Only this optional APK includes the cockpit artwork.
+        glass {
+            initWith release
+            applicationIdSuffix '.glass'
+            versionNameSuffix '-glass'
+            signingConfig null
+        }
+        portable {
+            initWith release
+            // Preserve the original package identity and update path on Android 9+.
+            applicationIdSuffix '.blood.cockpit'
+            versionNameSuffix '-portable'
+            signingConfig null
+        }
         cockpit {
             initWith release
             applicationIdSuffix '.cockpit'
         }
     }
+
+    // Both illustrated editions accept the same private WebP input.
+    def glassArt = providers.gradleProperty('glassArt').getOrElse('silver')
+    if (!(glassArt ==~ /[a-zA-Z0-9_-]+/)) throw new GradleException('Invalid artwork name')
+    // The stock sedan fills more of its transparent canvas than typical custom cutouts.
+    buildTypes.glass.resValue 'bool', 'glass_sedan', (glassArt == 'silver').toString()
+    def image = rootProject.file(glassArt == 'silver' ? 'profiles/silver.webp' : "private/${glassArt}.webp")
+    def artDir = layout.buildDirectory.dir("generated/glassArt/${glassArt}")
+    def artwork = tasks.register('prepareGlassArt', Sync) {
+        from(image) { rename { 'glass_vehicle.webp' } }
+        into(artDir.map { it.dir('drawable-nodpi') })
+    }
+    sourceSets.glass.res.srcDir(artDir)
+    tasks.matching { it.name == 'preGlassBuild' }.configureEach {
+        dependsOn artwork
+        doFirst { if (!image.isFile()) throw new GradleException('Missing Glass WebP') }
+    }
+
+    def portableDir = layout.buildDirectory.dir("generated/portableArt/${glassArt}")
+    def portableArt = tasks.register('preparePortableArt', Sync) {
+        from(image) { rename { 'hero.webp' } }
+        into(portableDir.map { it.dir('drawable-nodpi') })
+        doFirst { if (!image.isFile()) throw new GradleException('Missing Portable WebP') }
+    }
+    sourceSets.portable.res.srcDir(portableDir)
+    tasks.matching { it.name == 'prePortableBuild' }.configureEach { dependsOn portableArt }
 
     // The studio supplies a content-addressed resource directory; source files stay intact.
     def studio = providers.gradleProperty('cockpitStudio').orNull
@@ -47,4 +87,10 @@ android {
 // Plain Java and platform Views only: no AndroidX, no Kotlin, no network.
 dependencies {
     testImplementation 'junit:junit:4.13.2'
+}
+
+androidComponents {
+    beforeVariants(selector().withBuildType("portable")) { variant ->
+        variant.minSdk = 28
+    }
 }
