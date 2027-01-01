@@ -13,6 +13,7 @@ header{position:relative;z-index:1;border-bottom:1px solid var(--line)}
 .logo{margin-right:auto;gap:10px;font-weight:800;letter-spacing:-1.2px;font-size:25px}
 nav{gap:34px;color:#d4deea}
 header a:not(.logo),footer a:not(.logo){font-size:14px;font-weight:650}
+.zh{white-space:nowrap}
 .git{gap:10px;padding:9px 17px;border:1px solid #ffffff50;border-radius:30px}
 .hero{margin-top:-90px;padding-top:90px;background:linear-gradient(0deg,var(--bg) 0%,transparent 29%,#04112012 72%,#04101d88),linear-gradient(90deg,#020d1dd9,transparent 75%),url(media/coast.webp) center/cover}
 .row{gap:5%;min-height:clamp(585px,48vw,765px);padding:76px 0 100px}
@@ -89,6 +90,7 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:80vh;border-radius:1
  .controls button{font-size:14px;padding:9px 14px}
 }
 @media(max-width:354px){
+ header{gap:12px}.git svg{display:none}
  .controls button{font-size:13px;padding:9px 10px}
  .grid .cta{font-size:13px}
 }

@@ -1,7 +1,8 @@
 <resources>
     <string name="app_name">DashCove Lite</string>
     <string name="tile_carplay">CarPlay</string>
-    <string name="carplay_hint">Phone link</string>
+    <string name="carplay_hint">or Android Auto</string>
+    <string name="phone_apps">CarPlay or Android Auto</string>
     <string name="tile_radio">Radio</string>
     <string name="tile_eq">EQ</string>
     <string name="tile_settings">Settings</string>
@@ -16,16 +17,17 @@
     <string name="home_unavailable">Cannot change Home on this device</string>
     <string name="menu_reset">Reset shortcuts</string>
     <string name="choose_app">Choose an app for %1$s</string>
-    <string name="automatic">Auto match</string>
+    <string name="automatic">Choose for me</string>
+    <string name="all_apps">All apps</string>
     <string name="cannot_open">Cannot open %1$s</string>
     <string name="loading">Loading apps…</string>
     <string name="no_apps">No apps available</string>
     <string name="cancel">Cancel</string>
     <string name="close">Close</string>
-    <string name="options_help">Hold a shortcut to change its app</string>
+    <string name="options_help">On Home, hold a shortcut to change its app. Hold the Day/Night key to dim the screen.</string>
     <string name="manual_hint">Manual mode. Hold the clock to restore Auto.</string>
     <string name="bound_app">Linked to %1$s</string>
-    <string name="auto_restored">Auto matching restored</string>
+    <string name="auto_restored">Automatic app choice restored</string>
     <string name="pick_launch">Choose and open an app for %1$s</string>
     <string name="language">Language / 语言</string>
     <string name="system_language">Use system language</string>

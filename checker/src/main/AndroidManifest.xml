@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application android:label="@string/app_name" android:icon="@drawable/icon"
-        android:theme="@style/Checker" android:allowBackup="false" android:supportsRtl="true">
+        android:theme="@style/Checker" android:allowBackup="false" android:supportsRtl="false">
         <activity android:name=".CheckerActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

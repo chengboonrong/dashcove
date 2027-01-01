@@ -1,33 +1,45 @@
 # DashCove
 
-[Visit DashCove](https://chengboonrong.github.io/dashcove/) · [Watch the 24-second intro](https://chengboonrong.github.io/dashcove/media/dashcove.mp4?v=glass1)
+[Visit DashCove](https://chengboonrong.github.io/dashcove/) · [Watch the 24-second intro](https://chengboonrong.github.io/dashcove/media/dashcove.mp4?v=031)
 
 An offline Android launcher for car head units. Compare three layouts, then download a signed APK or build your own.
 
-[Source ZIP](https://github.com/chengboonrong/dashcove/archive/refs/tags/v0.3.0.zip) · [Customize Cockpit](docs/CUSTOMIZE.md) · [Build](#build-the-stock-variants)
+[Source ZIP](https://github.com/chengboonrong/dashcove/archive/refs/tags/v0.3.1.zip) · [Customize Cockpit](docs/CUSTOMIZE.md) · [Build](#build-the-stock-variants)
 
 English · [简体中文及上车检查清单](README.zh-CN.md)
 
 ## Install on a head unit
 
-**English and Simplified Chinese are built in.** The launcher follows Android by default. Hold the clock → **Language / 语言** → **English** or **简体中文**. Your choice stays on this device. DashCove Check has a Language button at the top.
+**English, Simplified Chinese and Traditional Chinese are built in.** The launcher follows Android by default. Hold the clock → **Language / 语言** → **English**, **简体中文** or **繁體中文**. Your choice stays on this device. DashCove Check has a Language button at the top.
 
-Install while parked and keep the factory Home selected during testing. To keep your settings, install the matching APK over your current version. These three launchers support Android 8.0+.
+Install while parked and keep the factory Home selected during testing. To keep your settings, install the matching APK over your current version. The links below always download the newest version. These three launchers support Android 8.0+.
 
 | Download | Day | Night |
 | --- | --- | --- |
-| **[Harbor Glass APK](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Harbor-Glass.apk)**<br>[is.gd/dcglass3](https://is.gd/dcglass3) | ![Harbor Glass day](docs/previews/Glass-1280x720-day-en.png) | ![Harbor Glass night](docs/previews/Glass-1280x720-night-en.png) |
-| **[Cockpit APK](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Cockpit.apk)**<br>[is.gd/dccockpit3](https://is.gd/dccockpit3) | ![Cockpit day](docs/previews/Cockpit-1280x720-day-en.png) | ![Cockpit night](docs/previews/Cockpit-1280x720-night-en.png) |
-| **[Lite APK](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Lite.apk)**<br>[is.gd/dclite3](https://is.gd/dclite3) | ![Lite day](docs/previews/Lite-1280x720-day-en.png) | ![Lite night](docs/previews/Lite-1280x720-night-en.png) |
+| **[Harbor Glass APK](https://github.com/chengboonrong/dashcove/releases/latest/download/DashCove-Harbor-Glass.apk)**<br>[is.gd/dcglass](https://is.gd/dcglass) | ![Harbor Glass day](docs/previews/Glass-1280x720-day-en.png) | ![Harbor Glass night](docs/previews/Glass-1280x720-night-en.png) |
+| **[Cockpit APK](https://github.com/chengboonrong/dashcove/releases/latest/download/DashCove-Cockpit.apk)**<br>[is.gd/dccockpit](https://is.gd/dccockpit) | ![Cockpit day](docs/previews/Cockpit-1280x720-day-en.png) | ![Cockpit night](docs/previews/Cockpit-1280x720-night-en.png) |
+| **[Lite APK](https://github.com/chengboonrong/dashcove/releases/latest/download/DashCove-Lite.apk)**<br>[is.gd/dclite](https://is.gd/dclite) | ![Lite day](docs/previews/Lite-1280x720-day-en.png) | ![Lite night](docs/previews/Lite-1280x720-night-en.png) |
 
 | More downloads | Short link | Android |
 | --- | --- | --- |
-| [Harbor Glass Ativa](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Harbor-Glass-Ativa.apk) | [is.gd/dcativa3](https://is.gd/dcativa3) | 8+ |
-| [Portable Silver](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Cockpit-Portable.apk) | [is.gd/dcport3](https://is.gd/dcport3) | 9+ |
-| [Portable Ativa](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Ativa-Portable.apk) | [is.gd/dcporta3](https://is.gd/dcporta3) | 9+ |
-| [DashCove Check](https://github.com/chengboonrong/dashcove/releases/download/v0.3.0/DashCove-Check.apk) | [is.gd/dccheck3](https://is.gd/dccheck3) | 6+ |
+| [Harbor Glass Ativa](https://github.com/chengboonrong/dashcove/releases/latest/download/DashCove-Harbor-Glass-Ativa.apk) | [is.gd/dcativa](https://is.gd/dcativa) | 8+ |
+| [Portable Silver](https://github.com/chengboonrong/dashcove/releases/latest/download/DashCove-Cockpit-Portable.apk) | [is.gd/dcport](https://is.gd/dcport) | 9+ |
+| [Portable Ativa](https://github.com/chengboonrong/dashcove/releases/latest/download/DashCove-Ativa-Portable.apk) | [is.gd/dcporta](https://is.gd/dcporta) | 9+ |
+| [DashCove Check](https://github.com/chengboonrong/dashcove/releases/latest/download/DashCove-Check.apk) | [is.gd/dccheck](https://is.gd/dccheck) | 6+ |
 
-Silver and Ativa share one package per layout. Installing one over the other changes the car and keeps your shortcuts. Portable (Android 9+) is for users of the earlier test-signed preview. Check (Android 6+) reports the head unit’s capabilities. [Release notes and checksums](https://github.com/chengboonrong/dashcove/releases/tag/v0.3.0) · [Old releases](https://github.com/chengboonrong/dashcove/releases)
+Silver and Ativa share one package per layout. Installing one over the other changes the car and keeps your shortcuts. Portable (Android 9+) is for users of the earlier test-signed preview. Check (Android 6+) reports the head unit’s capabilities. [Release notes and checksums](https://github.com/chengboonrong/dashcove/releases/latest) · [Old releases](https://github.com/chengboonrong/dashcove/releases) (Chinese only before 0.3.0)
+
+**Find it in the app list.** Look for Harbor Glass, DashCove Cockpit, DashCove Lite, DashCove Portable or DashCove Check. Android names apps in the head unit’s own language, so a unit set to Simplified Chinese shows Cockpit as DashCove 极简座舱, Lite as DashCove 极简桌面 and Check as DashCove 检测. In Traditional Chinese they are DashCove 極簡座艙, DashCove 極簡桌面 and DashCove 檢測.
+
+**Updating from a version before 0.3.0?** Those were always in Chinese. Now the launcher follows Android, so a unit set to English changes to English. To get Chinese back, choose it under **Language / 语言**.
+
+## CarPlay and Android Auto
+
+The CarPlay card opens the CarPlay or Android Auto app that is already on your head unit, such as ZLink, TLink, Car Link, SpeedPlay or AutoKit. DashCove can’t add CarPlay or Android Auto to a unit that lacks it, and it doesn’t appear inside either one.
+
+- If your unit has separate CarPlay and Android Auto icons, the first tap asks which one to open and remembers your answer. Hold the card to change it.
+- Some units only mirror an Android phone. Check that yours supports Android Auto itself.
+- Google says most Android Auto features won’t work outside its [supported countries](https://support.google.com/androidauto/answer/6348019?hl=en).
 
 ## Customize the dashboard
 
@@ -35,9 +47,9 @@ Studio edits **Cockpit** profiles. Harbor, Grove and Ember are Cockpit themes. H
 
 | Theme | Day | Night |
 | --- | --- | --- |
-| Harbor | ![Harbor day](docs/previews/harbor-day.png) | ![Harbor night](docs/previews/harbor-night.png) |
-| Grove | ![Grove day](docs/previews/grove-day.png) | ![Grove night](docs/previews/grove-night.png) |
-| Ember | ![Ember day](docs/previews/ember-day.png) | ![Ember night](docs/previews/ember-night.png) |
+| Harbor | ![Harbor day](docs/previews/harbor-day-en.png) | ![Harbor night](docs/previews/harbor-night-en.png) |
+| Grove | ![Grove day](docs/previews/grove-day-en.png) | ![Grove night](docs/previews/grove-night-en.png) |
+| Ember | ![Ember day](docs/previews/ember-day-en.png) | ![Ember night](docs/previews/ember-night-en.png) |
 
 Captured on an Android 10 emulator at 1280 × 720. Automatic headlight switching depends on the head unit’s firmware.
 
@@ -58,26 +70,28 @@ A landscape launcher for Android head units, based on [CleanDash main at 31098ff
 | Build | Home screen | Application ID |
 | --- | --- | --- |
 | Harbor Glass · glass | Illustrated streets, a silver sedan, an FM dial and a floating dock | `io.github.chengboonrong.dashcove.glass` |
-| Cockpit · 极简座舱 | Illustrated streets, a radio dial and a full-width dock | `io.github.chengboonrong.dashcove.cockpit` |
-| Lite · 极简车载桌面 · release | Oversized clock and utility keys on the left, flat tiles on the right | `io.github.chengboonrong.dashcove` |
+| Cockpit · cockpit | Illustrated streets, a radio dial and a full-width dock | `io.github.chengboonrong.dashcove.cockpit` |
+| Lite · release | Oversized clock and utility keys on the left, flat tiles on the right | `io.github.chengboonrong.dashcove` |
 
 ## Controls
 
-Tap CarPlay, Radio, EQ or Settings to open an installed app. If matching fails, select an app to save and launch it. Hold a tile to change the binding without opening the app. The selected radio button shows the saved choice. Choose Auto match to clear that binding. Apps opens the grid on demand. Tap an app to launch it or hold to open its system info. The grid uses each app’s translation for your chosen language when available.
+Tap CarPlay, Radio, EQ or Settings to open an installed app. If nothing matches, choose an app from the list to save and launch it. Hold a tile to change its app without opening it. A filled circle marks the saved app. Tap **Choose for me** to clear it. Apps opens the grid on demand. Tap an app to launch it or hold to open its system info. The grid uses each app’s translation for your chosen language when available.
 
-**Harbor Glass** adds 导航 (navigation) and 音乐 (music) to the assignable shortcuts. Tap the car for CarPlay or the dial for radio. The dock and cards share the same assignments.
+**Harbor Glass** adds Navigation and Music to the assignable shortcuts. Tap the car for CarPlay or Android Auto, or the dial for radio. The dock and cards share the same assignments.
 
-Tap the day/night key to switch modes. Hold it for blackout or tap Dim in Harbor Glass. Tap anywhere to return. Blackout changes the screen contents only. Open Apps → Home settings or hold the clock for the default Home request, automatic headlight or system mode, manual themes and binding reset. Manual choices persist. Automatic mode is the initial default and depends on firmware support.
+Tap the day/night key to switch modes. Hold it, or tap **Dim** in Harbor Glass, to dim the screen. Everything turns black except a faint clock. Tap anywhere to return. The backlight stays on because the head unit controls it.
 
-Roads, radio dials and waveforms are decorative. CarPlay, navigation and radio functionality depend on existing apps and hardware. There is no location, media access, telemetry, network permission, notification listener or persistent service.
+Hold the clock, or open Apps → Home settings, for Auto (headlights or system), Day, Night, Language / 语言, Set as Home and Reset shortcuts. Manual choices persist. Automatic mode is the initial default and depends on firmware support.
+
+Roads, radio dials and waveforms are decorative. CarPlay, Android Auto, navigation and radio depend on existing apps and hardware. There is no location, media access, telemetry, network permission, notification listener or persistent service.
 
 ## USB test on a parked vehicle
 
 1. Use the head unit's file manager to install one APK from USB. Open it as a normal app and check visibility with the OEM status bar. Keep the stock launcher installed.
 2. Leave factory Home selected during the trial. Check that the hardware Home button returns there. If you later opt in, hold the clock and choose Set as Home. Restore the factory launcher under Android default apps.
 3. With the vehicle secured and the brake held, check reverse camera takeover and return when leaving reverse.
-4. Check CarPlay, radio, EQ, settings and the app grid. In Harbor Glass, also test navigation and music. Test a manual binding.
-5. Check manual and automatic themes, blackout and tap-to-wake. Verify time, bindings, Home and manual mode after ACC sleep and wake.
+4. Check CarPlay or Android Auto, radio, EQ, settings and the app grid. In Harbor Glass, also test navigation and music. Hold a tile and give it another app.
+5. Check manual and automatic themes, dimming and tap-to-wake. Verify time, shortcuts, Home and manual mode after ACC sleep and wake.
 
 ## Build a custom profile
 

@@ -31,6 +31,15 @@ public class ClockTextTest {
     }
 
     @Test
+    public void traditionalChineseUnitsGetAChineseDate() {
+        Date now = Date.from(Instant.parse("2026-12-29T09:21:00Z"));
+        TimeZone taipei = TimeZone.getTimeZone("Asia/Taipei");
+        for (String tag : new String[]{"zh-TW", "zh-Hant-HK", "zh-Hans-MY"}) {
+            assertEquals(tag, "12月29日 星期二", new ClockText(Locale.forLanguageTag(tag)).date(now, taipei));
+        }
+    }
+
+    @Test
     public void englishDateUsesLocalDayAnd24HourClock() {
         ClockText clock = new ClockText(Locale.ENGLISH);
         Date now = Date.from(Instant.parse("2026-12-31T16:03:00Z"));

@@ -6,9 +6,9 @@
   "cornerRadius": 20,
   "artwork": null,
   "labels": {
-    "app_name": "极简座舱",
+    "app_name": "DashCove 极简座舱",
     "tile_carplay": "CarPlay",
-    "carplay_hint": "手机互联",
+    "carplay_hint": "或 Android Auto",
     "tile_radio": "收音机",
     "tile_eq": "音效",
     "tile_settings": "设置",

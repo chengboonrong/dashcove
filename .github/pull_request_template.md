@@ -4,7 +4,8 @@
 
 ## How I tested it / 如何测试的
 
-- [ ] `./gradlew testReleaseUnitTest lintRelease assembleRelease` passes / 通过
+- [ ] `python3 -m unittest discover -s tests` passes / 通过
+- [ ] `./gradlew testReleaseUnitTest lintRelease assembleRelease testCockpitUnitTest lintCockpit assembleCockpit testGlassUnitTest lintGlass assembleGlass testPortableUnitTest lintPortable assemblePortable` passes / 通过
 - Tested on / 测试设备: <!-- e.g. "TS18 head unit, Android 10" or "emulator, API 29" / 例如 "TS18 车机, Android 10" 或 "模拟器, API 29" -->
 - Screen sizes / 分辨率: <!-- at least 1024×600 and 1280×720 for visual changes / 界面改动至少测试 1024×600 和 1280×720 -->
 

@@ -1,5 +1,5 @@
 name: Bug report / 问题报告
-description: Something in CleanDash doesn't work right. / CleanDash 有功能不正常。
+description: Something in DashCove doesn't work right. / DashCove 有功能不正常。
 labels: [bug]
 body:
   - type: textarea
@@ -33,11 +33,16 @@ body:
   - type: input
     id: version
     attributes:
-      label: CleanDash version and theme / CleanDash 版本和主题
-      description: e.g. "0.1, Night Halo". / 例如 "0.1, Night Halo"。
+      label: DashCove edition and version / DashCove 版本
+      description: e.g. "Harbor Glass 0.3.1". Android shows the version on the app's info page. / 例如 "Harbor Glass 0.3.1"。可在系统的应用信息页查看版本号。
+  - type: input
+    id: language
+    attributes:
+      label: Language / 语言
+      description: The head unit's language and the one chosen in DashCove, e.g. "Chinese system, English in DashCove". / 车机系统语言，以及在 DashCove 中选择的语言，例如 "系统中文，DashCove 选英文"。
   - type: checkboxes
     id: home
     attributes:
-      label: Home screen / 主屏幕
+      label: Home screen / 默认桌面
       options:
-        - label: CleanDash is set as the Home screen / CleanDash 已设为主屏幕
+        - label: DashCove is set as the Home screen / DashCove 已设为默认桌面

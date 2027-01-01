@@ -20,7 +20,7 @@ final class GlassArt extends Drawable {
     private final int[] dockIcons={R.drawable.g_nav,R.drawable.g_car,R.drawable.g_music,
             R.drawable.g_radio,R.drawable.g_apps,R.drawable.g_settings};
     private final int[] dockText={R.string.navigation,R.string.tile_carplay,R.string.music,
-            R.string.station,R.string.tile_apps,R.string.tile_settings};
+            R.string.tile_radio,R.string.tile_apps,R.string.tile_settings};
     private float sx,sy,unit;
 
     GlassArt(Context context, boolean day) {
@@ -206,7 +206,7 @@ final class GlassArt extends Drawable {
     private void controls(Canvas c) {
         plate(c,906,432,340,155,26);
         title(c,R.string.quick,925,471,22,155);
-        hint(c,day?R.string.day_mode:R.string.night_mode,1156,470,17,76);
+        hint(c,day?R.string.day_mode:R.string.night_mode,1138,470,17,94);
         for(int i=0;i<3;i++) {
             int x=925+105*i;
             fill(day?0x166689aa:0x12cce4ff);

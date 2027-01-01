@@ -47,7 +47,8 @@ public final class CheckerActivity extends Activity {
         Button b=new Button(this);
         b.setText(label); b.setAllCaps(false); b.setTextSize(16); b.setTextColor(WHITE);
         b.setOnClickListener(click); b.setMinimumHeight(dp(48));
-        row.addView(b);
+        // In a narrow row the buttons share the shortage, so long labels wrap instead of pushing Close off screen.
+        row.addView(b,new LinearLayout.LayoutParams(-2,-2,wide?0:1));
     }
     private LinearLayout card(int label,String main,String detail) {
         LinearLayout tile=box(false);
@@ -69,21 +70,20 @@ public final class CheckerActivity extends Activity {
     @Override protected void attachBaseContext(Context base) {
         super.attachBaseContext(Language.wrap(base));
     }
-    @Override protected void onResume(){super.onResume();refresh();}
+    @Override protected void onResume(){super.onResume();setTitle(R.string.app_name);refresh();}
     private void refresh(){
         int sdk=Build.VERSION.SDK_INT;
         String[] all=Build.SUPPORTED_ABIS, cpu64=Build.SUPPORTED_64_BIT_ABIS, cpu32=Build.SUPPORTED_32_BIT_ABIS;
         Support.Verdict verdict=Support.evaluate(sdk,all,cpu64,cpu32);
-        int headline=R.string.classic, body;
+        int headline=R.string.ready, body;
         switch(verdict){
-            case READY: headline=R.string.ready; body=R.string.good; break;
+            case READY: body=R.string.good; break;
             case ARCH: body=R.string.arch; break;
-            case VERSION: body=R.string.version; break;
-            case BOTH: body=R.string.both; break;
+            case VERSION: case BOTH: headline=R.string.classic; body=R.string.version; break;
             case LEGACY: headline=R.string.old; body=R.string.legacy; break;
-            default: headline=R.string.unknown; body=R.string.missing;
+            default: headline=R.string.classic; body=R.string.missing;
         }
-        boolean ready=verdict==Support.Verdict.READY;
+        boolean ready=headline==R.string.ready;
         wide=getResources().getConfiguration().screenWidthDp>=620;
         ActivityManager.MemoryInfo info=new ActivityManager.MemoryInfo();
         getSystemService(ActivityManager.class).getMemoryInfo(info);
@@ -101,13 +101,15 @@ public final class CheckerActivity extends Activity {
         LinearLayout brand=box(false);
         brand.setPaddingRelative(dp(10),0,0,0);
         add(brand,text("DashCove",21,WHITE,true),0);
-        if(wide) add(brand,text(getString(R.string.title),14,GREY,false),0);
+        add(brand,text(getString(R.string.title),14,GREY,false),0);
         top.addView(brand,new LinearLayout.LayoutParams(0,-2,1));
-        action(top, R.string.language, v -> Language.picker(this, this,
-                R.string.language, R.string.system_language).show());
-        action(top,R.string.refresh,v->refresh());
-        action(top,R.string.done,v->finish());
+        LinearLayout actions=wide?top:box(true);
+        action(actions, R.string.language, v -> Language.picker(this, this,
+                R.string.language, R.string.system_language, R.string.done).show());
+        action(actions,R.string.refresh,v->refresh());
+        action(actions,R.string.done,v->finish());
         add(root,top,0);
+        if(!wide) add(root,actions,6);
         LinearLayout state=box(false);
         panel(state,ready?0xff0c302f:0xff35251f,ready?0xff22645c:0xff825035,17);
         add(state,text(getString(headline),wide?28:23,ready?GREEN:PEACH,true),0);
@@ -119,7 +121,7 @@ public final class CheckerActivity extends Activity {
                 card(R.string.abis,all.length==0?getString(R.string.na):all[0],
                         all.length>1?TextUtils.join("  ·  ",java.util.Arrays.copyOfRange(all,1,all.length)):getString(bits)));
         pair(root,card(R.string.ram,getString(R.string.memory,gib(info.availMem)),getString(R.string.total,gib(info.totalMem))),
-                card(R.string.display,pixels.x+" × "+pixels.y+" px",getString(R.string.dpi,getResources().getDisplayMetrics().densityDpi)));
+                card(R.string.display,pixels.x+" × "+pixels.y+" px",getString(R.string.dpi,Integer.toString(getResources().getDisplayMetrics().densityDpi))));
         add(root,text(getString(R.string.privacy),14,GREY,false),12);
         setContentView(scroll);
     }

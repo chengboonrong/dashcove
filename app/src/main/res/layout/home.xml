@@ -117,7 +117,7 @@
             android:drawableStart="@drawable/ic_car"
             android:maxLines="2"
             android:textColor="@color/white"
-            tools:text="CarPlay\n手机互联" />
+            tools:text="CarPlay\n或 Android Auto" />
 
         <View style="@style/Gutter" />
         <View style="@style/HorizontalRule" />

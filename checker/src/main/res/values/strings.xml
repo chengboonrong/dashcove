@@ -3,16 +3,14 @@
     <string name="title">Compatibility checker</string>
     <string name="refresh">Refresh</string>
     <string name="done">Close</string>
-    <string name="ready">ARM64 supported</string>
-    <string name="classic">Use standard DashCove</string>
+    <string name="ready">All DashCove editions can be installed</string>
+    <string name="classic">Use Harbor Glass, Cockpit or Lite</string>
     <string name="old">Android version too old</string>
-    <string name="unknown">Cannot confirm compatibility</string>
     <string name="good">Android 9+ and ARM64 apps supported. Test vehicle controls while parked.</string>
-    <string name="version">Cockpit, Lite and Harbor Glass support Android 8+. Portable needs Android 9+.</string>
-    <string name="arch">Use the Java editions, including Portable. Only the older ARM64 preview needs arm64-v8a.</string>
-    <string name="both">Use Cockpit, Lite or Harbor Glass on Android 8. Portable needs Android 9+.</string>
+    <string name="version">They support Android 8+. Portable needs Android 9+.</string>
+    <string name="arch">Android 9+ supported. Only the old Portable preview needs ARM64. Test vehicle controls while parked.</string>
     <string name="legacy">Cockpit, Lite and Harbor Glass need Android 8 or newer. Portable needs Android 9+.</string>
-    <string name="missing">Android did not report a consistent list of supported app architectures.</string>
+    <string name="missing">Android reports the CPU type inconsistently. These editions run on any CPU with Android 8+.</string>
     <string name="system">Android system</string>
     <string name="abis">Supported CPU ABIs</string>
     <string name="ram">Memory</string>
@@ -22,8 +20,8 @@
     <string name="na">Unknown</string>
     <string name="memory">%1$s GiB available</string>
     <string name="total">%1$s GiB total RAM</string>
-    <string name="dpi">%1$d dpi · Android display density</string>
+    <string name="dpi">%1$s dpi · Android display density</string>
     <string name="privacy">Offline check · No permissions · No changes to Home</string>
-    <string name="language">Language</string>
+    <string name="language">Language / 语言</string>
     <string name="system_language">Use system language</string>
 </resources>

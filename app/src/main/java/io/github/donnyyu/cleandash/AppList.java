@@ -31,6 +31,7 @@ final class AppList {
 
     private final Context context;
     private List<ResolveInfo> entries;
+    private List<App> display;
 
     private AppList(Context context) {
         this.context = context;
@@ -38,22 +39,54 @@ final class AppList {
 
     /** Keep the firmware's original labels for keyword matching, even on an English head unit. */
     List<App> forMatching() {
-        return load(null);
+        return load(entries(), null);
     }
 
     List<App> forDisplay() {
-        Configuration language = new Configuration();
-        Locale locale = context.getResources().getConfiguration().getLocales().get(0);
-        language.setLocale("zh".equals(locale.getLanguage()) ? Locale.SIMPLIFIED_CHINESE : Locale.ENGLISH);
-        return load(language);
+        if (display == null) display = load(entries(), language());
+        return display;
     }
 
-    private List<App> load(Configuration language) {
-        PackageManager pm = context.getPackageManager();
-        if (entries == null) {
-            Intent main = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
-            entries = pm.queryIntentActivities(main, 0);
+    /** A package's own launcher icons when it has several, otherwise null. */
+    List<App> severalIn(String pkg) {
+        List<ResolveInfo> icons = query(pkg, 0);
+        List<App> apps = icons.size() > 1 ? load(icons, language()) : null;
+        return apps != null && apps.size() > 1 ? apps : null;
+    }
+
+    /** The same app's icon with the name of one it has since turned off, or null. */
+    App sameIcon(ComponentName off) {
+        if (off == null) return null;
+        String pkg = off.getPackageName();
+        for (App old : load(query(pkg, PackageManager.MATCH_DISABLED_COMPONENTS), language())) {
+            if (!old.component.equals(off)) continue;
+            for (App app : load(query(pkg, 0), language())) {
+                if (app.label.equals(old.label)) return app;
+            }
         }
+        return null;
+    }
+
+    /** Chinese names in the script of the chosen language, or English. */
+    private Configuration language() {
+        Configuration language = new Configuration();
+        Locale locale = context.getResources().getConfiguration().getLocales().get(0);
+        language.setLocale("zh".equals(locale.getLanguage()) ? locale : Locale.ENGLISH);
+        return language;
+    }
+
+    private List<ResolveInfo> entries() {
+        if (entries == null) entries = query(null, 0);
+        return entries;
+    }
+
+    private List<ResolveInfo> query(String pkg, int flags) {
+        Intent main = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage(pkg);
+        return context.getPackageManager().queryIntentActivities(main, flags);
+    }
+
+    private List<App> load(List<ResolveInfo> entries, Configuration language) {
+        PackageManager pm = context.getPackageManager();
         List<App> apps = new ArrayList<>(entries.size());
         for (ResolveInfo info : entries) {
             if (Thread.currentThread().isInterrupted()) return apps;

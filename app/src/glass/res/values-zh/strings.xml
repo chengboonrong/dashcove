@@ -7,6 +7,5 @@
     <string name="quick">快捷控制</string>
     <string name="night_mode">夜间模式</string>
     <string name="day_mode">日间模式</string>
-    <string name="dim">息屏</string>
-    <string name="station">电台</string>
+    <string name="dim">暗屏</string>
 </resources>

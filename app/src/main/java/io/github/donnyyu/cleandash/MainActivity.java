@@ -63,6 +63,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         setTheme(HomeTheme.current(this).style);
         super.onCreate(state);
+        setTitle(R.string.app_name); // The manifest label follows the system language, not the chosen one.
         clock = new ClockText(getResources().getConfiguration().getLocales().get(0));
         headlightsChanged = NightMode.register(this, this::refreshTheme);
         if (state != null && state.getBoolean("blackout")) showBlackout();
@@ -300,7 +301,8 @@ public class MainActivity extends Activity {
         show(options.setSingleChoiceItems(themes, selected, (d, which) -> {
                     d.dismiss();
                     if (which == 3) {
-                        show(Language.picker(this, time.getContext(), R.string.language, R.string.system_language));
+                        show(Language.picker(this, time.getContext(), R.string.language, R.string.system_language,
+                                R.string.cancel));
                         return;
                     }
                     chooseTheme(which == 0 ? null : which == 1 ? HomeTheme.DAY : HomeTheme.NIGHT);
@@ -314,11 +316,22 @@ public class MainActivity extends Activity {
     }
 
     private void open(Tiles.Tile tile, boolean pick) {
+        if (pick) {
+            browse(tile, false);
+            return;
+        }
         query.start(this, apps -> {
-            Intent intent = pick ? null : Tiles.resolve(this, tile, apps);
-            if (intent != null) return () -> launch(tile, intent);
+            Tiles.Match match = Tiles.resolve(this, tile, apps);
+            if (match != null && match.intent != null) return () -> launch(tile, match.intent);
+            List<AppList.App> choices = match == null ? apps.forDisplay() : match.choices;
+            return () -> choose(tile, choices, true, match != null);
+        });
+    }
+
+    private void browse(Tiles.Tile tile, boolean launchAfterPick) {
+        query.start(this, apps -> {
             List<AppList.App> choices = apps.forDisplay();
-            return () -> choose(tile, choices, !pick);
+            return () -> choose(tile, choices, launchAfterPick, false);
         });
     }
 
@@ -330,7 +343,8 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void choose(Tiles.Tile tile, List<AppList.App> apps, boolean launchAfterPick) {
+    /** A short list holds only the apps that fit, so it also offers the rest. */
+    private void choose(Tiles.Tile tile, List<AppList.App> apps, boolean launchAfterPick, boolean shortList) {
         ComponentName current = Tiles.getPick(this, tile);
         String[] names = new String[apps.size()];
         int selected = -1;
@@ -338,7 +352,7 @@ public class MainActivity extends Activity {
             names[i] = apps.get(i).label;
             if (apps.get(i).component.equals(current)) selected = i;
         }
-        show(new AlertDialog.Builder(time.getContext())
+        AlertDialog.Builder list = new AlertDialog.Builder(time.getContext())
                 .setTitle(getString(launchAfterPick ? R.string.pick_launch : R.string.choose_app,
                         getString(tile.label)))
                 .setSingleChoiceItems(names, selected, (d, which) -> {
@@ -348,14 +362,20 @@ public class MainActivity extends Activity {
                     Toast.makeText(this, getString(R.string.bound_app, app.label), Toast.LENGTH_SHORT).show();
                     if (launchAfterPick) launch(tile, Intent.makeMainActivity(app.component));
                 })
-                .setNeutralButton(R.string.automatic, (d, which) -> {
-                    Tiles.setPick(this, tile, null);
-                    Toast.makeText(this, R.string.auto_restored, Toast.LENGTH_SHORT).show();
-                })
-                .setNegativeButton(R.string.cancel, null));
+                .setNegativeButton(R.string.cancel, null);
+        if (shortList) {
+            list.setNeutralButton(R.string.all_apps, (d, which) -> browse(tile, launchAfterPick));
+        } else if (!launchAfterPick) { // After a tap, the automatic choice has just found nothing.
+            list.setNeutralButton(R.string.automatic, (d, which) -> {
+                Tiles.setPick(this, tile, null);
+                Toast.makeText(this, R.string.auto_restored, Toast.LENGTH_SHORT).show();
+            });
+        }
+        show(list);
     }
 
     private void show(AlertDialog.Builder builder) {
+        if (dialog != null) dialog.dismiss(); // A quick second tap must not leave a list underneath.
         dialog = builder.create();
         dialog.setOnDismissListener(d -> {
             if (dialog == d) dialog = null;

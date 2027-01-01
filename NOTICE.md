@@ -11,4 +11,6 @@ The TS7 builds derive from [CleanDash by DYu](https://github.com/donnyyu/CleanDa
 
 The Silver profile includes an AI-generated illustration of a fictional, unbranded sedan in `profiles/silver.webp`. The dashboard previews were captured on an Android emulator.
 
-The website uses Manrope under the [SIL Open Font License](docs/media/manrope-LICENSE.txt). The coastal backdrop was generated for DashCove. The 24-second film was created with [Cinetic Studio](https://github.com/Leonxlnx/cinetic) using Android 10 emulator captures of Harbor Glass Silver 0.1.0, Cockpit 0.1.0 and Lite 0.1.0, illustrative tap cues and an original instrumental generated with OpenAI Sound.
+The website uses Manrope under the [SIL Open Font License](docs/media/manrope-LICENSE.txt). The coastal backdrop was generated for DashCove. The 24-second film was created with [Cinetic Studio](https://github.com/Leonxlnx/cinetic) using Android 10 emulator captures of the English screens of Harbor Glass Silver 0.3.1, Cockpit 0.3.1 and Lite 0.3.1, illustrative tap cues and an original instrumental generated with OpenAI Sound.
+
+CarPlay is a trademark of Apple Inc. Android and Android Auto are trademarks of Google LLC. DashCove is an independent project. Neither company endorses it or is affiliated with it.

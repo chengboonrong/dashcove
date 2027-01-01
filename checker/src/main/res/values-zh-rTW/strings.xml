@@ -3,16 +3,14 @@
     <string name="title">相容性檢測</string>
     <string name="refresh">重新檢測</string>
     <string name="done">關閉</string>
-    <string name="ready">支援 ARM64</string>
-    <string name="classic">請使用 DashCove 標準版</string>
+    <string name="ready">所有 DashCove 版本都可以安裝</string>
+    <string name="classic">請使用 Harbor Glass、Cockpit 或 Lite</string>
     <string name="old">Android 版本過舊</string>
-    <string name="unknown">無法確認相容性</string>
     <string name="good">系統支援 Android 9 以上及 ARM64 應用程式。請停車後再測試車機功能。</string>
-    <string name="version">Cockpit、Lite 和 Harbor Glass 支援 Android 8 以上，Portable 需要 Android 9 以上。</string>
-    <string name="arch">可用 Java 版，包括 Portable。僅早期 ARM64 預覽版需要 arm64-v8a。</string>
-    <string name="both">Android 8 可用 Cockpit、Lite 和 Harbor Glass。Portable 需要 Android 9 以上。</string>
+    <string name="version">這些版本支援 Android 8 以上，Portable 需要 Android 9 以上。</string>
+    <string name="arch">系統支援 Android 9 以上。只有早期的 Portable 預覽版需要 ARM64。請停車後再測試車機功能。</string>
     <string name="legacy">Cockpit、Lite 和 Harbor Glass 需要 Android 8 以上。Portable 需要 Android 9 以上。</string>
-    <string name="missing">系統回報的應用程式架構資料不完整或不一致。</string>
+    <string name="missing">系統回報的 CPU 類型不一致。這些版本不限 CPU 類型，只需 Android 8 以上。</string>
     <string name="system">Android 系統</string>
     <string name="abis">支援的 CPU 架構</string>
     <string name="ram">記憶體</string>
@@ -22,8 +20,8 @@
     <string name="na">未知</string>
     <string name="memory">可用 %1$s GiB</string>
     <string name="total">總記憶體 %1$s GiB</string>
-    <string name="dpi">%1$d dpi · Android 顯示密度</string>
-    <string name="privacy">離線檢測 · 無需權限 · 不更改預設桌面</string>
+    <string name="dpi">%1$s dpi · Android 顯示密度</string>
+    <string name="privacy">離線檢測 · 無需權限 · 不變更預設主畫面</string>
     <string name="language">語言 / Language</string>
     <string name="system_language">跟隨系統</string>
 </resources>

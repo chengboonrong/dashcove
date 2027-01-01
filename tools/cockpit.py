@@ -26,8 +26,10 @@ ET.register_namespace('tools', 'http://schemas.android.com/tools')
 TOKENS = dict(accent='panelAccent', floor='cabinFloor', card='panelFace',
               radio='panelRadio', dock='cabinDock', route='mapRoute')
 LIMITS = {'clockWidth': (40, 48), 'dockHeight': (60, 84), 'cornerRadius': (0, 32)}
-LABELS = dict(app_name=24, tile_carplay=10, carplay_hint=14, tile_radio=10,
+LABELS = dict(app_name=24, tile_carplay=12, carplay_hint=22, tile_radio=10,
               tile_eq=8, tile_settings=8, tile_apps=8, day=8, night=8)
+# Stock labels before 0.3.1. Older profiles carry them without anyone having typed them.
+OLD_LABELS = dict(app_name='极简座舱', carplay_hint='手机互联')
 
 
 def require(ok, message):
@@ -134,24 +136,22 @@ def resources(target, p, data):
                 tree.find(f"color[@name='dock_{mode}']").text = p[mode][key]
             else:
                 style.find(f"item[@name='{attr}']").text = p[mode][key]
-    # Unchanged preset labels follow the language selected in the launcher.
-    # Explicit edits are literal labels in both languages.
-    stock = read(DEFAULT)[0]['labels']
-    chinese = target/'values-zh/strings.xml'
-    translated = ET.parse(chinese)
-    for key, value in p['labels'].items():
-        if value == stock[key]:
-            continue
-        localized = translated.find(f"string[@name='{key}']")
-        if localized is None:
-            localized = ET.SubElement(translated.getroot(), 'string', name=key)
-        localized.text = value
-        node = tree.find(f"string[@name='{key}']")
-        if node is None:
-            node = ET.SubElement(tree.getroot(),'string',name=key)
-        node.text = value
-    translated.write(chinese, encoding="utf-8")
     tree.write(f, encoding='utf-8')
+    # Unchanged preset labels follow the language selected in the launcher.
+    # Explicit edits are literal labels in every language.
+    stock = read(DEFAULT)[0]['labels']
+    edited = {key: value for key, value in p['labels'].items()
+              if value not in (stock[key], OLD_LABELS.get(key))}
+    if 'tile_carplay' in edited:
+        edited['phone_apps'] = edited['tile_carplay']  # Messages name the card as it reads on Home.
+    for f in (f, target/'values-zh/strings.xml', target/'values-zh-rTW/strings.xml'):
+        tree = ET.parse(f)
+        for key, value in edited.items():
+            node = tree.find(f"string[@name='{key}']")
+            if node is None:
+                node = ET.SubElement(tree.getroot(), 'string', name=key)
+            node.text = value
+        tree.write(f, encoding='utf-8')
     f = target/'layout/home.xml'
     tree = ET.parse(f)
     body, _, dock = tree.getroot()

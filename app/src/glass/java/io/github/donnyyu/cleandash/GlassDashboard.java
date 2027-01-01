@@ -12,11 +12,11 @@ import java.util.function.BiConsumer;
 /** Native, independently focusable hit targets above a static illustrated background. */
 public final class GlassDashboard extends FrameLayout implements MainActivity.ExpandedHome {
     private static final Tiles.Tile NAV = new Tiles.Tile("nav", R.string.navigation, R.id.nav,
-            new String[0], new String[]{"com.waze","com.google.android.apps.maps","com.autonavi.amapauto","com.baidu.BaiduMap"},
-            new String[]{"waze","maps","navigation","导航","高德地图","百度地图"}, null);
+            Keywords.NONE, new String[]{"com.waze","com.google.android.apps.maps","com.autonavi.amapauto","com.baidu.BaiduMap"},
+            Keywords.NAVIGATION, null);
     private static final Tiles.Tile MUSIC = new Tiles.Tile("music", R.string.music, R.id.music,
-            new String[0], new String[]{"com.tw.music","com.syu.music","com.android.music","com.spotify.music","com.google.android.apps.youtube.music"},
-            new String[]{"music","spotify","音乐","酷狗音乐","网易云音乐"}, null);
+            Keywords.NONE, new String[]{"com.tw.music","com.syu.music","com.android.music","com.spotify.music","com.google.android.apps.youtube.music"},
+            Keywords.MUSIC, null);
 
     private TextView clock, date;
 

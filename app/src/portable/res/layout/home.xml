@@ -96,7 +96,7 @@
                     android:background="?attr/carBackground"
                     android:textColor="?attr/cabinTitle"
                     android:maxLines="2"
-                    tools:text="CarPlay\n手机互联" />
+                    tools:text="CarPlay\n或 Android Auto" />
 
                 <!-- Decorative only. The full tile underneath owns taps and long presses. -->
                 <LinearLayout

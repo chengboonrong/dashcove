@@ -8,7 +8,6 @@
     <string name="night_mode">Night mode</string>
     <string name="day_mode">Day mode</string>
     <string name="dim">Dim</string>
-    <string name="station">Radio</string>
     <style name="GlassTarget">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>

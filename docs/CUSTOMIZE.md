@@ -10,13 +10,13 @@ Open this project in a coding assistant and paste the following.
 
 Or be specific.
 
-> My screen is 1024 × 600. Start with Grove. Keep the cards on the right, use a mint accent at night, set the dock to 76 dp and call the top shortcut TLink. Keep the landscape until I give you my car image. Show me both themes.
+> My screen is 1024 × 600. Start with Grove. Keep the cards on the right, use a mint accent at night, set the dock to 76 dp and call the top shortcut TLink, with the subtitle Phone link. Keep the landscape until I give you my car image. Show me both themes.
 
 To revise a design, say “Keep my current profile. Make a second version with the cards on the left and sharper corners. Show me both.” For an existing APK, ask for its source profile and matching artwork. The installed APK cannot import a JSON file.
 
 ## Start visually
 
-Open **Studio.html** from the extracted folder in a modern browser. On GitHub, download the project first. Choose Harbor, Grove or Ember. Switch the preview size and day/night mode, then adjust controls. The left/right switch moves the shortcut column. The dock order stays fixed. The labels panel changes Home text only. Unchanged labels follow the launcher language. Custom labels remain as entered in both languages. The clock uses a sample time.
+Open **Studio.html** from the extracted folder in a modern browser. On GitHub, download the project first. Choose Harbor, Grove or Ember. Switch the preview size and day/night mode, then adjust controls. The left/right switch moves the shortcut column. The dock order stays fixed. The labels panel changes the app name and Home labels only. Studio shows the stock labels in Simplified Chinese. Unchanged labels follow the launcher language. Custom labels stay as entered in every language. If you rename the main tile, change its subtitle too, because the stock one, 或 Android Auto, means “or Android Auto”. Profiles saved before 0.3.1 may still contain 极简座舱 and 手机互联, the stock labels of that time. Those count as unchanged too. The clock uses a sample time.
 
 Save before choosing a different preset. **Save profile** downloads my.json. Put it in a folder named private inside this project. Keep your image beside it. The JSON stores a filename only. Opening an exported JSON in the browser requires selecting the image again. The agent can read both from disk. The preview contains embedded artwork when generated from a personal file. Treat it as private too.
 
@@ -54,6 +54,6 @@ python3 tools/cockpit.py doctor
 python3 tools/cockpit.py build private/my.json
 ```
 
-The build stages resources under .studio, runs the Cockpit unit tests and lint, then produces a locally signed, optimized APK. Use the exact path printed by the command. Each design gets a separate output directory. The package is local.ts7.starter.cockpit. Installing another profile updates that same app when the signing key matches. Back up profiles and artwork together. To revert a design, build the earlier JSON with the same key. The original project templates stay intact.
+The build stages resources under .studio, runs the Cockpit unit tests and lint, then produces a locally signed, optimized APK. Use the exact path printed by the command. Each design gets a separate output directory. The package is `io.github.chengboonrong.dashcove.cockpit`, the same as the released Cockpit, but signed with your own local key. Android therefore refuses to install it over the released Cockpit, and the other way round. To switch, uninstall the Cockpit on the unit yourself first. That erases its saved shortcuts, theme and language. If it was your Home, choose Set as Home again. Installing another profile updates your own build when the signing key matches. Back up profiles and artwork together. To revert a design, build the earlier JSON with the same key. The original project templates stay intact.
 
 The launcher remains a standalone Android app. An agent is optional at design time. No AI service is added to the car. The default Home and all OEM functions stay under the owner's control. Check the [parked trial guide](../README.md) before using the APK.

@@ -1,5 +1,5 @@
 name: Support my head unit / 适配我的车机
-description: A tile can't find one of your head unit's built-in apps, or the layout doesn't fit your screen. / 某个图块找不到车机自带的应用，或者布局不适合你的屏幕。
+description: A shortcut can't find one of your head unit's built-in apps, or the layout doesn't fit your screen. / 某个快捷键找不到车机自带的应用，或者布局不适合你的屏幕。
 labels: [enhancement]
 body:
   - type: input
@@ -19,18 +19,18 @@ body:
   - type: textarea
     id: tiles
     attributes:
-      label: Which tiles don't find their app? / 哪些图块找不到应用？
-      description: e.g. "Radio and EQ are dimmed". / 例如 "Radio 和 EQ 是暗的"。
+      label: Which shortcuts don't find their app? / 哪些快捷键找不到应用？
+      description: e.g. "Radio asks me to choose an app". Add the name shown under the icon of the app it should open. / 例如 "点收音机时要我选择应用"。请附上正确应用图标下方显示的名称。
   - type: textarea
     id: packages
     attributes:
       label: The head unit's built-in apps / 车机自带应用的包名
       description: |
         If you have ADB, paste the output of / 如果你有 ADB，请粘贴以下命令的输出：
-        `adb shell pm list packages | grep -iE "radio|music|media|bt|bluetooth|eq|setting|link|carplay|nav"`
+        `adb shell pm list packages | grep -iE "radio|music|media|bt|bluetooth|eq|setting|link|carplay|nav|mirror|headunit|xxy|gearhead|speedplay|map|waze|easyconn|hicar|carlife"`
       render: text
   - type: textarea
     id: screenshot
     attributes:
       label: Screenshot / 截图
-      description: A photo or screenshot of CleanDash on the unit, especially if the layout doesn't fit. / CleanDash 在车机上的照片或截图，尤其是布局显示不全的时候。
+      description: A photo or screenshot of DashCove on the unit, especially if the layout doesn't fit. / DashCove 在车机上的照片或截图，尤其是布局显示不全的时候。

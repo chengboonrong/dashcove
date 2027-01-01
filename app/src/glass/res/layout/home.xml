@@ -20,14 +20,14 @@
     </FrameLayout>
 
     <Button android:id="@+id/nav" style="@style/GlassTarget" android:contentDescription="@string/navigation" />
-    <Button android:id="@+id/carplay" style="@style/GlassTarget" android:contentDescription="@string/tile_carplay" />
+    <Button android:id="@+id/carplay" style="@style/GlassTarget" android:contentDescription="@string/phone_apps" />
     <Button android:id="@+id/music" style="@style/GlassTarget" android:contentDescription="@string/music" />
     <Button android:id="@+id/radio" style="@style/GlassTarget" android:contentDescription="@string/tile_radio" />
     <Button android:id="@+id/eq" style="@style/GlassTarget" android:contentDescription="@string/tile_eq" />
     <Button android:id="@+id/toggle" style="@style/GlassTarget" android:contentDescription="@string/day" />
     <Button android:id="@+id/dim" style="@style/GlassTarget" android:contentDescription="@string/dim" />
     <Button android:id="@+id/dock_nav" style="@style/GlassTarget" android:contentDescription="@string/navigation" />
-    <Button android:id="@+id/dock_car" style="@style/GlassTarget" android:contentDescription="@string/tile_carplay" />
+    <Button android:id="@+id/dock_car" style="@style/GlassTarget" android:contentDescription="@string/phone_apps" />
     <Button android:id="@+id/dock_music" style="@style/GlassTarget" android:contentDescription="@string/music" />
     <Button android:id="@+id/dock_radio" style="@style/GlassTarget" android:contentDescription="@string/tile_radio" />
     <Button android:id="@+id/apps" style="@style/GlassTarget" android:contentDescription="@string/tile_apps" />

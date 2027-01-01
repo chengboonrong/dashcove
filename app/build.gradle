@@ -13,8 +13,8 @@ android {
         // Android 8.0. TS18 units ship Android 10, older head units Android 8/9.
         minSdk 26
         targetSdk 34
-        versionCode 6
-        versionName '0.3.0'
+        versionCode 7
+        versionName '0.3.1'
     }
 
     buildTypes {

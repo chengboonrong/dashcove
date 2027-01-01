@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Harbor Glass</string>
+    <string name="navigation">導航</string>
+    <string name="map_hint">開啟地圖</string>
+    <string name="music">音樂</string>
+    <string name="music_hint">開啟播放器</string>
+    <string name="quick">快速控制</string>
+    <string name="night_mode">夜間模式</string>
+    <string name="day_mode">日間模式</string>
+    <string name="dim">調暗螢幕</string>
+</resources>
